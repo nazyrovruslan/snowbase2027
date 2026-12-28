@@ -670,7 +670,18 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
  .idea-terrain{height:48vw;margin-block:7vw}
  .idea-end{gap:12px}
 }
-</style></head>
+</style><style>#faq{max-width:1440px;margin:clamp(72px,9vw,146px) auto 0;scroll-margin-top:40px;pointer-events:auto}
+#faq h2{color:#d1d6d8;font-size:clamp(36px,5vw,86px);margin:0 0 clamp(28px,4vw,60px)}
+#faq details{border:0;border-top:1px solid #ffffff30;padding:0}
+#faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;padding:clamp(20px,2vw,32px) 0;line-height:1.28;font-size:clamp(18px,1.8vw,28px);letter-spacing:-.025em;cursor:pointer;transition:color .2s}
+#faq summary::after{content:'';flex:none;width:20px;height:20px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
+#faq details[open] summary::after{background-size:100% 2px,0 0}
+#faq summary:is(:hover,:focus-visible),#faq details[open] summary{color:#f79a76}
+#faq details p{margin:0;padding:0 0 28px;max-width:64ch;font-size:clamp(16px,1.32vw,20px);line-height:1.55;color:#c5ced4}
+#faq p a{color:#f79a76;text-decoration:underline;text-underline-offset:4px}
+.faq-contact{border-top:1px solid #ffffff30;padding-top:36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:clamp(22px,2vw,32px)}
+#faq .faq-contact .buy{margin:0;text-align:center}
+@media(max-width:720px){#faq{padding-inline:8px}#faq .faq-contact .buy{font-size:14px;padding-inline:16px}}</style></head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
 <header><a href="#top" class="brand">SNOW BASE<small>by SOUTH HUB</small></a><nav aria-label="Навигация"><a href="#program">Программа</a><a href="#idea">Манифест</a><a href="#tickets">Билеты</a></nav></header>
@@ -745,7 +756,18 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9l18-5M7 8v7m10-10v10M5 15h14v4H5zM8 19v2m8-2v2M12 7v8"/></svg>Организованное катание</li>
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l15-8 3 6-15 7zM11 7l3 5M12 13l-5 8m5-8 5 8M2 14l2 3"/></svg>Поездка в обсерваторию</li>
 <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3q-5 3-5 11h5"/></svg>Питание по программе</li></ul><p>Количество мест ограничено.</p></details></article></div></div>
-<p class="ticket-note">Нужна помощь с выбором формата? <a href="https://t.me/southhub_com">Связаться с командой SOUTH HUB ↗</a></p></section>
+<section id="faq" aria-labelledby="faq-title"><h2 id="faq-title" data-thermal>Частые вопросы</h2>
+<details><summary>Кому подойдёт Snow BASE?</summary><p>Кэмп для руководителей, которые решают, куда инвестировать в AI, какие пилоты масштабировать и как менять работу команд. Среди участников — руководители бизнеса, продуктов, технологий, безопасности, аналитики, AI и ML.</p></details>
+<details><summary>Зачем нужна модерация и как её пройти?</summary><p>На кэмпе руководители обсуждают рабочие кейсы с коллегами, у которых похожий круг задач. Зарегистрируйтесь в <a href="https://lk.southhub.ru/events/camp/snow-base-2027/">личном кабинете</a> и укажите компанию, должность и зону ответственности. Если понадобятся уточнения, команда свяжется с вами.</p></details>
+<details><summary>Как оплатить участие от компании?</summary><p>Чтобы запросить счёт, напишите команде SOUTH HUB. Укажите выбранный тариф, количество участников и требования вашей бухгалтерии к документам. Если участие и проживание проходят по разным бюджетам, их можно оплатить отдельно.</p></details>
+<details><summary>Есть ли скидка для участников прошлых кэмпов?</summary><p>Перед покупкой напишите команде, на каком кэмпе вы были и какой билет выбрали. Менеджер проверит, действуют ли для вас специальные условия.</p></details>
+<details><summary>Можно приехать с семьёй?</summary><p>Да. К All Inclusive можно добавить билет «Спутник» для взрослого или Junior для подростка 10–17 лет. Семья живёт в номере основного участника. У сопровождающих своя программа. <a href="#companions">Посмотреть билеты</a></p></details>
+<details><summary>Можно забронировать жильё самостоятельно?</summary><p>Да. Выбирайте Standard — в него входит вся программа без проживания. Если позже решите остановиться в отеле «Сосновый лес», проживание можно добавить и оплатить отдельно.</p></details>
+<details><summary>Что делать, если я не катаюсь на лыжах или сноуборде?</summary><p>Катание по желанию. Утром можно встретиться с коллегами за завтраком, а затем присоединиться к деловым сессиям. В программе также есть экскурсии в обсерваторию и вечерние встречи.</p></details>
+<details><summary>Как добраться до Архыза? Будет ли трансфер?</summary><p>На 11 марта запланирован трансфер из аэропорта в отель «Сосновый лес», на 14 марта — обратно. Перед покупкой авиабилетов уточните у команды аэропорт и время отправления. Адрес отеля — Архыз, ул. Горная, 44.</p></details>
+<details><summary>Входит ли прокат снаряжения в билет?</summary><p>В All Inclusive и Standard входит ски-пасс на 12 и 13 марта. Прокат лыж, сноуборда и ботинок в составе этих билетов не указан. Если едете без снаряжения, заранее уточните у команды условия аренды.</p></details>
+<details><summary>Можно вернуть билет или передать его коллеге?</summary><p>Напишите команде, укажите номер заказа и сообщите, что хотите сделать — вернуть билет или заменить участника. Менеджер проверит условия вашего заказа и подскажет, какие документы понадобятся.</p></details>
+<div class="faq-contact"><span>Остались вопросы?</span><a class="buy" href="https://t.me/southhub_com">Написать команде SOUTH HUB ↗</a></div></section></section>
 </main>
 <div class="site-brand-footer">
 <section class="u-block" id="uBlock" aria-label="SOUTH HUB">
