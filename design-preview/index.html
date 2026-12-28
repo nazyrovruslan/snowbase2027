@@ -260,6 +260,89 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 @media(max-width:999px){.hero-copy .hero-meta{gap:30px}.program-graphic{margin:5px 0 28px 20px}.tickets-grid,.ticket-companions .tickets-grid{gap:34px}}
 @media(max-width:720px){:root{--gutter:26px;--section-y:90px}header{padding:24px var(--gutter)}.hero{padding-bottom:60px}.hero-stage{aspect-ratio:auto;min-height:570px}.hero-copy{padding:42px var(--gutter) 0}.hero-copy h1{font-size:clamp(36px,8.65vw,62px);margin-bottom:34px}.hero-copy .hero-meta{grid-template-columns:1fr;gap:15px;max-width:100%}.hero-copy .hero-meta p,.hero-copy .hero-meta p:first-child{font-size:17px;color:#f7f8f6}.hero-foot{padding-top:21px;margin:0 var(--gutter)}.buy{padding:15px 23px}.audience-strip{padding:17px 0 22px}.audience-copy{font-size:24px}.split,.manifesto .split{grid-template-columns:minmax(0,1fr);gap:26px}.manifesto .split h2{font-size:clamp(34px,8vw,55px)}.program-graphic{float:none;width:100%;margin:15px 0 26px}.program .intro{margin-bottom:43px}.program details .track{font-size:clamp(27px,6.1vw,42px)}.program details .question{font-size:20px}.layer-mark{height:clamp(165px,42vw,245px)}.community-vector-field{height:clamp(185px,42vw,260px)}.community h2{font-size:clamp(36px,9.6vw,57px)}.tickets-grid,.ticket-companions .tickets-grid{grid-template-columns:minmax(0,1fr);gap:42px}.ticket-price{font-size:clamp(40px,10vw,62px)}}
 
+
+/* Snow BASE signature: alpine white / a single thermal route. */
+:root{--snow:#f7f8f6;--ink:#172832;--sub:#4c616b;--line:#d6dfe0;--hot:#df6949;--copper:#b34e34;--ice:#c4dbe3}
+.hero-stage{background:#eeeff1;aspect-ratio:16/9;min-height:0}
+.hero-stage .mountain-art{width:100%;height:100%;z-index:-1}
+.hero-stage .mountain-art image{filter:none}
+.hero-copy{padding:clamp(39px,5.25vw,100px) var(--gutter) 0}
+.hero-copy .kicker{color:#4b606c;letter-spacing:.15em;margin-bottom:clamp(20px,3vw,54px)}
+.hero-copy h1{color:var(--ink);font-size:clamp(48px,7vw,125px);line-height:1.025;letter-spacing:-.055em;margin-bottom:clamp(20px,2.4vw,47px)}
+.hero-copy .hero-meta{max-width:980px;gap:clamp(28px,6.8vw,116px)}
+.hero-copy .hero-meta p,.hero-copy .hero-meta p:first-child{color:#263d49;font-size:clamp(17px,1.58vw,26px);line-height:1.4}
+.hero-copy .thermal-line:last-child .thermal-word:first-child .thermal-letter:nth-child(-n+2){color:inherit}
+.hero-foot{border-top:0;padding-top:25px}
+@media(min-width:721px) and (max-width:960px){.hero-copy h1{font-size:6.8vw}.hero-copy .kicker{margin-bottom:20px}.hero-copy .hero-meta{gap:26px}}
+@media(max-width:720px){
+.hero-stage{min-height:0;aspect-ratio:auto;background:#eeeff1;padding-bottom:clamp(204px,56vw,405px)}
+.hero-stage .mountain-art{height:auto;aspect-ratio:1000/563;top:auto;bottom:0}
+.hero-stage::after{content:"";position:absolute;inset:auto 0 clamp(175px,49vw,354px);height:clamp(40px,12vw,80px);background:linear-gradient(to bottom,#eeeff1,rgba(238,239,241,0));pointer-events:none;z-index:-1}
+.hero-copy{padding:42px var(--gutter) 9px}
+.hero-copy h1{font-size:clamp(37px,9vw,66px);margin-bottom:25px;line-height:1.045}
+.hero-copy .kicker{margin-bottom:27px}
+.hero-copy .hero-meta{max-width:100%;gap:13px}
+.hero-copy .hero-meta p,.hero-copy .hero-meta p:first-child{color:#263d49;font-size:17px}
+}
+
+
+/* SOUTH HUB / Median community footer — existing brand assets and contact links. */
+.site-brand-footer{width:100%;position:relative;z-index:2;background:#e9e9e9;color:#111;pointer-events:auto;font-family:"IBM Plex Sans",Arial,sans-serif}
+.site-brand-footer a{pointer-events:auto;color:inherit}
+.site-brand-footer a:hover{opacity:.68}
+.site-brand-footer .u-block{--uw:5.2vw;--first:140;--rest:110;background:#111;color:#fff;width:100%;padding:0;aspect-ratio:390/800;overflow:hidden;touch-action:pan-y;user-select:none;position:relative}
+.site-brand-footer .ub{height:100%;flex-direction:column;padding:0 4vw}
+.site-brand-footer .ub--d{display:none}.site-brand-footer .ub--m{display:flex}
+.site-brand-footer .ub__row{flex:var(--rest) 1 0;align-items:center;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) var(--uw)}
+.site-brand-footer .ub__row--logo{flex-basis:0;flex-grow:var(--first);display:flex}
+.site-brand-footer .ub__logo{width:31vw;display:block}.site-brand-footer .ub__us{flex:1;display:flex;justify-content:space-between;margin-left:9.5vw}
+.site-brand-footer .u{display:block;width:var(--uw);aspect-ratio:19/20;background:url("https://southhub.ru/static/sites/archives/sb27anounce/u.svg") center/contain no-repeat;transform-origin:center}
+.site-brand-footer .u--b{background-image:url("https://southhub.ru/static/sites/archives/sb27anounce/b.svg")}
+.site-brand-footer .ub__tag{grid-column:2/-1;margin-left:-2vw;font-size:3.6vw;font-weight:400;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.site-brand-footer .sbnew__footer{background:#e9e9e9;padding:60px 4vw 56px;position:relative}
+.site-brand-footer .sbnew__made{display:flex;flex-direction:column;align-items:flex-start}
+.site-brand-footer .sbnew__made-logo{width:170px;max-width:100%;display:block}
+.site-brand-footer .sbnew__made-text{order:2;margin-top:30px;font-size:20px;line-height:1.3;max-width:320px}
+.site-brand-footer .sbnew__made-cta{order:3}
+.site-brand-footer .sbnew__made-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:30px;width:137px;height:40px;font-size:14px;transition:background .25s}
+.site-brand-footer .sbnew__made-btn:hover{background:#c4dbe3;opacity:1}
+.site-brand-footer .sbnew__made-line{display:none}
+.site-brand-footer .sbnew__footer-hr{height:1px;margin:40px 0 0;border:0;background:#b9b9b9}
+.site-brand-footer .sbnew__foot-logo{width:190px;margin-top:40px;max-width:100%}
+.site-brand-footer .sbnew__contacts{margin-top:32px;font-size:16px;line-height:1.8}
+.site-brand-footer .sbnew__legal{margin-top:32px;font-size:14px;line-height:1.5}
+.site-brand-footer .sbnew__legal a{display:block;text-decoration:underline;text-underline-offset:2px}
+.site-brand-footer .sbnew__social{display:flex;gap:32px;margin-top:30px;align-items:center}
+.site-brand-footer .sbnew__social img{display:block;width:28px;height:28px}
+.site-brand-footer .sbnew__c{position:absolute;width:12px;height:12px;border:0 solid #111;transition:width .35s,height .35s}
+.site-brand-footer .sbnew__c--tl{top:0;left:0;border-top-width:1px;border-left-width:1px;border-top-left-radius:7px}
+.site-brand-footer .sbnew__c--tr{top:0;right:0;border-top-width:1px;border-right-width:1px;border-top-right-radius:7px}
+.site-brand-footer .sbnew__c--bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px;border-bottom-left-radius:7px}
+.site-brand-footer .sbnew__c--br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px;border-bottom-right-radius:7px}
+.site-brand-footer .sbnew__made-btn:hover .sbnew__c{width:20px;height:20px}
+@media(min-width:993px){
+.site-brand-footer .u-block{--uw:clamp(16px,1.45vw,32px);--first:100;--rest:120;aspect-ratio:1920/795}
+.site-brand-footer .ub--d{display:flex}.site-brand-footer .ub--m{display:none}
+.site-brand-footer .ub__row{grid-template-columns:repeat(11,minmax(0,1fr)) var(--uw)}
+.site-brand-footer .ub__logo{width:7.6vw}.site-brand-footer .ub__us{margin-left:3.8vw}
+.site-brand-footer .ub__tag{grid-column:8/12;margin-left:0;font-size:clamp(16px,1.62vw,33px)}
+.site-brand-footer .sbnew__footer{display:flex;flex-direction:column;min-height:31vw;padding:6.5vw 4vw 3.5vw}
+.site-brand-footer .sbnew__made{display:grid;grid-template-columns:minmax(0,45%) minmax(110px,14%) minmax(0,1fr);align-items:center;gap:2.5vw}
+.site-brand-footer .sbnew__made-left{display:flex;align-items:center;gap:2vw;min-width:0}
+.site-brand-footer .sbnew__made-line{display:block;flex:1;height:1px;background:#111}
+.site-brand-footer .sbnew__made-logo{width:13.6vw}
+.site-brand-footer .sbnew__made-btn{margin:0;width:100%;height:38px;font-size:clamp(13px,1.1vw,18px)}
+.site-brand-footer .sbnew__made-text,.site-brand-footer .sbnew__made-cta{order:0}
+.site-brand-footer .sbnew__made-text{margin:0;max-width:none;font-size:clamp(19px,1.56vw,34px);line-height:1.3}
+.site-brand-footer .sbnew__footer-hr{margin:5vw 0 0}
+.site-brand-footer .sbnew__foot{display:grid;grid-template-columns:minmax(0,22%) minmax(0,28%) minmax(0,1fr) auto;gap:2vw;align-items:end;margin-top:3vw}
+.site-brand-footer .sbnew__foot-logo{margin:0;width:clamp(150px,13vw,230px)}
+.site-brand-footer .sbnew__contacts,.site-brand-footer .sbnew__legal,.site-brand-footer .sbnew__social{margin:0}
+.site-brand-footer .sbnew__contacts{font-size:clamp(14px,1.15vw,19px)}
+.site-brand-footer .sbnew__legal{font-size:clamp(12px,.95vw,16px)}
+.site-brand-footer .sbnew__social{gap:clamp(14px,1.7vw,35px)}
+}
+
 </style>
 </head>
 <body>
@@ -268,13 +351,12 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 <main id="top">
 <section class="hero">
 <div class="hero-stage" id="mountain-hero">
-<svg class="mountain-art" viewBox="0 0 1920 1080" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-<defs><linearGradient id="ridge-gradient" gradientUnits="userSpaceOnUse" x1="987.2" y1="1080" x2="217.6" y2="803.2"><stop offset="0" stop-color="#448DD3"/><stop offset=".27" stop-color="#A9E0FF"/><stop offset=".58" stop-color="#F7EEE0"/><stop offset=".82" stop-color="#FF9A57"/><stop offset="1" stop-color="#FF632F"/></linearGradient></defs>
-<image href="assets/mountain-1.webp" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
-<path id="ridge-track" d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="#142b44" stroke-opacity=".42" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="#91AFC9" stroke-opacity=".65" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="ridge-active" d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="url(#ridge-gradient)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="ridge-head" transform="translate(217.6 803.2)"><circle class="head-ring" r="20" stroke="#FF7949" stroke-width="2.5" fill="none"/><circle r="9" fill="#FF632F"/></g>
+<svg class="mountain-art" viewBox="0 0 1000 563" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><linearGradient id="ridge-gradient" gradientUnits="userSpaceOnUse" x1="988" y1="552" x2="281" y2="314"><stop offset="0" stop-color="#487999"/><stop offset=".20" stop-color="#84ADC1"/><stop offset=".38" stop-color="#B0C7CA"/><stop offset=".58" stop-color="#E9A58B"/><stop offset=".76" stop-color="#E36D4E"/><stop offset="1" stop-color="#D95335"/></linearGradient></defs>
+<image href="assets/hero-snow.webp" x="0" y="0" width="1000" height="563" preserveAspectRatio="none"/>
+<path id="ridge-track" d="M 988 552 L 956 541 L 922 530 L 896 522 L 866 511 L 836 501 L 809 491 L 780 478 L 750 467 L 724 454 L 698 447 L 675 437 L 648 428 L 625 419 L 600 413 L 573 405 L 550 399 L 524 393 L 499 389 L 474 379 L 452 369 L 429 363 L 405 361 L 385 355 L 364 347 L 344 339 L 326 330 L 307 319 L 292 314 L 281 314" fill="none" stroke="#52758A" stroke-opacity=".22" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="ridge-active" d="M 988 552 L 956 541 L 922 530 L 896 522 L 866 511 L 836 501 L 809 491 L 780 478 L 750 467 L 724 454 L 698 447 L 675 437 L 648 428 L 625 419 L 600 413 L 573 405 L 550 399 L 524 393 L 499 389 L 474 379 L 452 369 L 429 363 L 405 361 L 385 355 L 364 347 L 344 339 L 326 330 L 307 319 L 292 314 L 281 314" fill="none" stroke="url(#ridge-gradient)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="ridge-head" transform="translate(281 314)"><circle class="head-ring" r="9" stroke="#D95335" stroke-width="1" fill="none"/><circle r="3.15" fill="#D95335"/></g>
 </svg>
 <div class="hero-copy"><p class="kicker">11–14 МАРТА 2027 &nbsp; / &nbsp; АРХЫЗ</p><h1 data-thermal>Базовый лагерь<br>AI-индустрии</h1><div class="hero-meta"><p>Какой маршрут выбрать бизнесу?</p><p>Ключевое мероприятие для руководителей AI, ML и Data.</p></div></div></div>
 <div class="hero-foot"><span>Архыз, отель «Сосновый лес»</span><a href="#program">Смотреть программу ↓</a><a class="buy" href="#tickets">Участие ↗</a></div></section>
@@ -290,6 +372,25 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 <section class="format-block"><div class="format-heading"><h2 data-thermal>Конфы<br>не будет.</h2></div><div class="split"><p>Руководители говорят с руководителями.</p><p>Закрытые разборы кейсов, дискуссии и обмен опытом между индустриями.</p></div><div class="layer-band"><svg class="layer-mark" viewBox="-12 -23 664 360" preserveAspectRatio="none" aria-hidden="true"><g class="layer-motion" style="--lift:16px;--slide:-5px"><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 90)" fill="#284D64"/></g><g class="layer-motion" style="--lift:7px;--slide:-2px"><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 60)" fill="#7096AA"/></g><g class="layer-motion" style="--lift:-7px;--slide:2px"><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 30)" fill="#CEE0E4"/></g><g class="layer-motion" style="--lift:-19px;--slide:5px"><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 0)" fill="#C98C70"/></g></svg></div><div class="format-benefits"><div><p>Сверить стратегию</p><p>Сравнить инвестиции, приоритеты и метрики.</p></div><div><p>Проверить гипотезы</p><p>Понять, как перейти от демо к бизнес-эффекту.</p></div><div><p>Найти профессиональные связи</p><p>Найти коллег для обмена опытом после встречи.</p></div></div></section><section class="dark community" id="community"><p class="kicker">COMMUNITY</p><h2>Нетворминг.</h2><p>Обмен опытом и профессиональные связи между руководителями AI, ML и Data.</p><div class="community-vector-field" aria-hidden="true"><canvas id="community-vectors"></canvas></div><a href="https://southhub.ru/snowbase/">Официальный сайт Snow BASE ↗</a></section>
 <section class="tickets-section" id="tickets"><p class="kicker">УЧАСТИЕ</p><h2 data-thermal>Билеты.</h2><p class="tickets-intro">11–14 марта 2027 · Архыз. Выберите формат участия. Кататься на лыжах или сноуборде необязательно.</p><div class="tickets-grid"><article class="ticket"><h3>All Inclusive</h3><p class="ticket-price"><span class="ticket-amount">298&nbsp;000</span> <span class="ticket-currency">₽</span></p><p>Деловая программа и проживание.</p><ul><li>Одноместное проживание с завтраками в отеле «Сосновый лес» (11–14 марта)</li><li>Деловые сессии, обеды, ужины и кофе-брейки</li><li>Après-ski и поездка в обсерваторию РАН</li><li>Ски-пасс на 12 и 13 марта</li><li>Личный кабинет и чат участников</li></ul><a class="buy" href="https://lk.southhub.ru/events/camp/snow-base-2027/">Выбрать билет ↗</a></article><article class="ticket"><h3>Standard</h3><p class="ticket-price"><span class="ticket-amount">215&nbsp;000</span> <span class="ticket-currency">₽</span></p><p>Полная программа без проживания.</p><ul><li>Деловые сессии, обеды, ужины и кофе-брейки</li><li>Après-ski и поездка в обсерваторию РАН</li><li>Ски-пасс на 12 и 13 марта</li><li>Личный кабинет и чат участников</li><li>Проживание оформляется отдельно</li></ul><a class="buy" href="https://lk.southhub.ru/events/camp/snow-base-2027/">Выбрать билет ↗</a></article></div><div class="ticket-companions"><h3>Для сопровождающих</h3><p class="tickets-intro">Дополнительно к билету All Inclusive.</p><div class="tickets-grid"><article class="ticket"><h4>Спутник</h4><p class="ticket-price"><span class="ticket-amount">62&nbsp;000</span> <span class="ticket-currency">₽</span></p><p>Спортивная и развлекательная программа, организованное катание, поездка в обсерваторию, обеды и ужины по программе. Проживание в номере основного участника.</p><a href="https://lk.southhub.ru/events/camp/snow-base-2027/" class="buy">Выбрать билет ↗</a></article><article class="ticket"><h4>Junior · 10–17 лет</h4><p class="ticket-price"><span class="ticket-amount">58&nbsp;200</span> <span class="ticket-currency">₽</span></p><p>Образовательная, спортивная и развлекательная программа, организованное катание, обсерватория, питание по программе. Проживание в номере основного участника. Количество мест ограничено.</p><a href="https://lk.southhub.ru/events/camp/snow-base-2027/" class="buy">Выбрать билет ↗</a></article></div></div><p class="ticket-note">Нужна помощь с выбором формата? <a href="https://t.me/southhub_com">Связаться с командой SOUTH HUB ↗</a></p></section>
 </main>
+<div class="site-brand-footer">
+<section class="u-block" id="uBlock" aria-label="SOUTH HUB">
+<div class="ub ub--d"><div class="ub__row ub__row--logo"><a href="https://southhub.ru/" aria-label="SOUTH HUB"><img class="ub__logo" src="https://southhub.ru/static/sites/archives/sb27anounce/logo-southub.svg" alt="South HUB"></a><div class="ub__us"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><p class="ub__tag">масштаб идей, людей и&nbsp;тёплых связей</p><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u u--b" aria-hidden="true"></span></div></div>
+<div class="ub ub--m"><div class="ub__row ub__row--logo"><a href="https://southhub.ru/" aria-label="SOUTH HUB"><img class="ub__logo" src="https://southhub.ru/static/sites/archives/sb27anounce/logo-southub.svg" alt="South HUB"></a><div class="ub__us"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><p class="ub__tag">масштаб идей, людей и&nbsp;тёплых связей</p></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span></div><div class="ub__row ub__grid"><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u" aria-hidden="true"></span><span class="u u--b" aria-hidden="true"></span></div></div>
+</section>
+<footer class="sbnew__footer">
+<div class="sbnew__made">
+<div class="sbnew__made-left"><a href="https://median.agency" target="_blank" rel="noopener"><img class="sbnew__made-logo" src="https://southhub.ru/v2/median-logo.png" alt="median.agency"></a><span class="sbnew__made-line"></span></div>
+<div class="sbnew__made-cta"><a class="sbnew__made-btn" href="https://median.agency" target="_blank" rel="noopener"><i class="sbnew__c sbnew__c--tl"></i><i class="sbnew__c sbnew__c--tr"></i><i class="sbnew__c sbnew__c--bl"></i><i class="sbnew__c sbnew__c--br"></i>Связаться</a></div>
+<p class="sbnew__made-text">made by median.agency<br>Команда, которая мечтает. думает. делает.</p>
+</div>
+<hr class="sbnew__footer-hr">
+<div class="sbnew__foot">
+<div class="sbnew__foot-logo-wrap"><a href="https://southhub.ru" target="_blank" rel="noopener"><img class="sbnew__foot-logo" src="https://southhub.ru/static/sites/archives/sb27anounce/logo-sothuuub.svg" alt="SOUTHUUUB"></a></div>
+<div class="sbnew__contacts">Контакты:<br>Email: <a href="mailto:mail@southhub.ru">mail@southhub.ru</a><br>Telegram: <a href="https://t.me/southhub_com">+7 862 29 59 977</a></div>
+<div class="sbnew__legal">ООО «Высокие люди»<br>ИНН 2320134913<a href="https://lk.southhub.ru/confidential">Политика конфиденциальности</a><a href="https://lk.southhub.ru/cookies">Политика обработки файлов cookie</a><a href="https://lk.southhub.ru/pd">Политика обработки персональных данных</a>© 2022-2026 South HUB. Все права защищены</div>
+<div class="sbnew__social"><a href="https://www.youtube.com/@sthhb" aria-label="YouTube"><img src="https://southhub.ru/v2/footer/youtube.svg" alt=""></a><a href="https://www.linkedin.com/company/south-hub/" aria-label="LinkedIn"><img src="https://southhub.ru/v2/footer/linkedin.svg" alt=""></a><a href="https://t.me/+A-vMV8yq_6M3ZjFi" aria-label="Telegram"><img src="https://southhub.ru/v2/footer/telegram.svg" alt=""></a></div>
+</div>
+</footer></div>
 <script>
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;if(reduce||coarse)return;
 const canvas=document.querySelector('#trail'),ctx=canvas.getContext('2d'),cursor=document.querySelector('.cursor'),letters=[],points=[];let dpr=1,w=0,h=0,x=-1000,y=-1000,last=0,inside=false;
@@ -309,7 +410,7 @@ let over=false;for(const letter of letters){let r=letter.el.getBoundingClientRec
 <script>
 (()=>{const stage=document.getElementById('mountain-hero'),path=document.getElementById('ridge-active'),head=document.getElementById('ridge-head'),gradient=document.getElementById('ridge-gradient');if(!stage||!path||!head||!gradient)return;
 const len=path.getTotalLength(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const initial=matchMedia("(pointer:coarse)").matches?.74:.64;let target=initial,current=initial-.22,hover=false,lastFrame=0,frame=0;
+const initial=matchMedia("(pointer:coarse)").matches?.83:.86;let target=initial,current=initial-.22,hover=false,lastFrame=0,frame=0;
 const clamp=n=>Math.max(0,Math.min(1,n));
 function paint(p){p=clamp(p);const point=path.getPointAtLength(p*len);path.style.strokeDasharray=len+' '+len;path.style.strokeDashoffset=len*(1-p);head.setAttribute('transform','translate('+point.x+' '+point.y+')');gradient.setAttribute('x2',point.x);gradient.setAttribute('y2',point.y);}
 function scrollTarget(){const r=stage.getBoundingClientRect();return clamp(initial+Math.max(0,-r.top+Math.min(92,stage.offsetTop))*(1-initial)/(Math.min(r.height,innerHeight)*.42));}
@@ -318,7 +419,7 @@ function run(){if(!frame)frame=requestAnimationFrame(animate)}
 if(reduce){paint(1);return;}paint(current);run();
 addEventListener('scroll',()=>{if(!hover){target=scrollTarget();run()}},{passive:true});
 addEventListener('resize',()=>{if(!hover){target=scrollTarget();run()}},{passive:true});
-stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hover=true;const r=stage.getBoundingClientRect();target=clamp((1-(e.clientX-r.left)/r.width)*1.25);run();},{passive:true});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hover=true;const r=stage.getBoundingClientRect();target=clamp((1-(e.clientX-r.left)/r.width)*.70+.30);run();},{passive:true});
 stage.addEventListener('pointerleave',()=>{hover=false;target=scrollTarget();run()});
 })();
 </script>
@@ -380,6 +481,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible.s
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(field);else addEventListener('resize',resize,{passive:true});resize();
  if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.01});obs.observe(field)}else{visible=true;sync()}
  addEventListener('scroll',()=>{if(!fine.matches&&visible&&reduced.matches)paint(0,true)},{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);
+})();
+</script>
+<script>
+(()=>{let block=document.querySelector('.site-brand-footer .u-block');if(!block||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+let nodes=[...block.querySelectorAll('.u')],point=null,raf=0;function draw(){raf=0;for(let u of nodes){let r=u.getBoundingClientRect();if(!r.width)continue;let dx=point?point.x-(r.left+r.width/2):0,dy=point?point.y-(r.top+r.height/2):0;let dist=Math.hypot(dx,dy),weight=point?Math.max(0,1-dist/180):0;u.style.transform='translate('+dx*weight*.16+'px,'+dy*weight*.16+'px) rotate('+((dx/(dist||1))*weight*20)+'deg)';u.style.transition=point?'transform .12s ease-out':'transform .45s ease-out';}}
+block.addEventListener('pointermove',e=>{point={x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(draw)},{passive:true});block.addEventListener('pointerleave',()=>{point=null;if(!raf)raf=requestAnimationFrame(draw)});
 })();
 </script>
 </body></html>
