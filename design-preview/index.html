@@ -504,7 +504,7 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 </style><style>
 .stat-number{display:block;width:100%;margin:clamp(30px,4vw,85px) 0 0;color:var(--ink);overflow:hidden}
 .stat-number+.deck-format-stat{margin-top:0;align-items:start}
-.pc-scroll{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.pc-scroll{pointer-events:auto;touch-action:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
 .pc-scroll img{-webkit-user-drag:none}
 .pc-scroll:focus:not(:focus-visible){outline:none}
 @media(pointer:fine){.pc-scroll,.pc-scroll *{cursor:grab!important}.pc-scroll.dragging,.pc-scroll.dragging *{cursor:grabbing!important}}
@@ -535,10 +535,9 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 </style><style>
 #committee .portrait{display:block;position:relative;overflow:hidden;aspect-ratio:.66;margin-bottom:14px}
 #committee .portrait img{height:100%;margin:0}
-#committee{background:#fff;color:#111;--route-red:#ed4a08}
+#committee{background:#fff;color:#111}
 #committee .portrait{overflow:visible;background:white}
 #committee .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:white;-webkit-mask:var(--sky,linear-gradient(transparent,transparent)) center/cover no-repeat;mask:var(--sky,linear-gradient(transparent,transparent)) center/cover no-repeat}
-#committee .signature{position:absolute;top:0;left:0;width:calc(100% + var(--gap));height:100%;overflow:visible;pointer-events:none;z-index:2;stroke:var(--route-red);stroke-width:2.1;stroke-linecap:round;fill:none}
 #committee :is(h2,h3,p){color:#111}
 @media(prefers-reduced-motion:reduce){#committee .portrait::after{transition:none}}
 </style><style>
@@ -1093,10 +1092,10 @@ modal.onclose=()=>video.pause();
 </script><script>
 (()=>{
 const rail=document.querySelector('.pc-scroll'),track=rail.firstElementChild,reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let last=0,id=0,active=false,until=0;
+let last=0,id=0,active=false,until=0,touching=false;
 function tick(now){
  const half=track.getBoundingClientRect().width/2;
- if(!drag && now>until && !rail.matches(':hover,:focus-visible') && now-last>35){
+ if(!touching && !drag && now>until && !rail.matches(':focus-visible') && !(matchMedia('(hover:hover)').matches && rail.matches(':hover')) && now-last>35){
  rail.scrollLeft=rail.scrollLeft>=half?rail.scrollLeft-half:rail.scrollLeft+1;last=now;
  }
  id=requestAnimationFrame(tick)
@@ -1117,8 +1116,15 @@ function place(x){
 let drag=null, glide=0;
 function stop(){cancelAnimationFrame(glide);until=performance.now()+4500}
 rail.addEventListener('wheel',stop,{passive:true});
+rail.addEventListener('touchstart',()=>{touching=true;stop()},{passive:true});
+for(const event of ['touchend','touchcancel'])rail.addEventListener(event,e=>{
+ touching=e.touches.length>0;stop();
+},{passive:true});
+rail.addEventListener('scroll',()=>{
+ if(touching||performance.now()<until)until=performance.now()+4500;
+},{passive:true});
 rail.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0)return;
+ if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;
  stop();
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,v:0,pos:rail.scrollLeft};
  rail.setPointerCapture(e.pointerId);
@@ -1149,7 +1155,7 @@ function end(e){
  glide=requestAnimationFrame(coast)
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(event,end);
-for(const event of ['touchstart','touchmove','wheel','pointerdown'])rail.addEventListener(event,()=>until=performance.now()+4500,{passive:true});
+if(navigator.maxTouchPoints && rail.scrollWidth-rail.clientWidth>=cycle())rail.scrollLeft=cycle();
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;update()}).observe(rail);
 reduce.addEventListener('change',update);
 })();
@@ -1201,20 +1207,10 @@ function makeMask(img){
  ctx.putImageData(out,0,0);
  const mask='url('+canvas.toDataURL()+')';masks.set(key,mask);return mask
 }
-// Each segment meets the next at the same height and tangent, even across the loop.
-const strokes=[
- 'M0 128 C18 128 25 139 45 131 S69 107 58 108 C42 110 64 134 100 134',
- 'M0 134 C21 134 32 115 56 119 S79 138 100 138',
- 'M0 138 C18 138 23 126 36 127 S48 140 57 133 S65 109 76 112 S79 126 100 126',
- 'M0 126 C24 126 51 142 70 134 S90 113 81 114 S77 132 100 132',
- 'M0 132 C20 132 29 112 39 118 S44 141 56 137 S79 124 100 124',
- 'M0 124 C19 124 26 137 48 137 S81 128 100 128'
-];
-document.querySelectorAll('#committee .portrait').forEach((box,i)=>{
+document.querySelectorAll('#committee .portrait').forEach(box=>{
  const img=box.querySelector('img');
  const whiten=()=>box.style.setProperty('--sky',makeMask(img));
  if(img.complete)whiten();else img.addEventListener('load',whiten,{once:true});
- box.insertAdjacentHTML('beforeend','<svg class="signature" aria-hidden="true" viewBox="0 0 100 152" preserveAspectRatio="none"><path d="'+strokes[i%strokes.length]+'"/></svg>');
 });
 })();
 </script><script>
