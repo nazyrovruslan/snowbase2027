@@ -534,6 +534,17 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 #committee .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s ease;background:radial-gradient(circle at var(--px,50%) var(--py,50%),#ff8250 0%,#ffb481 18%,#f6dcc6 37%,#c9e5f3 60%,#80b7da 82%,#5584ab 100%);-webkit-mask:var(--sky) center/cover no-repeat;mask:var(--sky) center/cover no-repeat}
 #committee .portrait.lit::after{opacity:1}
 @media(prefers-reduced-motion:reduce){#committee .portrait::after{transition:none}}
+</style><style>
+@media(min-width:721px){
+.film-column{will-change:transform}
+.film-column:first-child .film-shot{aspect-ratio:1 / calc(var(--ratio) * 1.14)}
+.film-column:nth-child(2) .film-shot{aspect-ratio:1 / calc(var(--ratio) * .88)}
+.film-column:last-child .film-shot{aspect-ratio:1 / calc(var(--ratio) * 1.025)}
+.film-grid{height:157vw}
+.film-column:first-child .film-shot:first-child,.film-column:last-child .film-shot:first-child{aspect-ratio:4/5}
+}
+@media(max-width:720px){.film-shot{transform:translateY(var(--drift,0px))}}
+@media(prefers-reduced-motion:reduce){.film-grid{height:auto}.film-column .film-shot{aspect-ratio:1 / var(--ratio)!important}}
 </style></head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
@@ -765,8 +776,28 @@ if('IntersectionObserver' in window&&!reduce.matches){
 const appear=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.remove('waiting');appear.unobserve(entry.target)}},{rootMargin:'0px 0px 48px'});
 shots.forEach(a=>{if(a.getBoundingClientRect().top>innerHeight){a.classList.add('waiting');appear.observe(a)}})
 }
-let scheduled=false;
-function draw(){scheduled=false;const y=grid.getBoundingClientRect().top;const d=reduce.matches||innerWidth<=720?0:Math.min(innerWidth*.038,Math.max(-innerWidth*.038,(y-innerHeight*.2)*.08));grid.children[1].style.transform='translateY('+(-d)+'px)'}
+let scheduled=false,lag=0,previous=scrollY,last=0;
+const cols=Array.from(grid.children);
+function draw(now=performance.now()){
+ scheduled=false;
+ const rect=grid.getBoundingClientRect(),mobile=innerWidth<=720;
+ const delta=scrollY-previous;previous=scrollY;
+ const limit=Math.min(innerHeight*.095,innerWidth*.064);
+ const dt=Math.min(100,now-last);last=now;
+ lag=reduce.matches||Math.abs(delta)>innerHeight||rect.bottom<0||rect.top>innerHeight?0:Math.max(-limit,Math.min(limit,lag*Math.exp(-dt/185)+delta*.27));
+ const start=innerHeight*.44,end=rect.height-innerHeight*.44;
+ const progress=Math.min(1,Math.max(0,(start-rect.top)/Math.max(1,start+end)));
+ const heights=cols.map(c=>c.offsetHeight);
+ cols.forEach((c,i)=>{
+  const shift=(rect.height-heights[i])*progress+lag*[-.64,1,.22][i];
+  c.style.transform=mobile||reduce.matches?'none':'translate3d(0,'+shift+'px,0)'
+ });
+ if(mobile){
+  const phase=Math.sin(progress*Math.PI*2)*innerWidth*.058+lag*.7;
+  shots.forEach(a=>a.style.setProperty('--drift',(reduce.matches?0:phase*(Number(a.style.getPropertyValue('--order'))%2?1:-1))+'px'))
+ }
+ if(Math.abs(lag)>.2)schedule()
+}
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduce.addEventListener('change',schedule);draw();
 if(!viewer.showModal)return;
