@@ -629,11 +629,11 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .pass-extra h3{font-size:clamp(27px,2.6vw,42px);letter-spacing:-.035em;margin:0 0 6px}
 .pass-extra>div{margin-top:28px;gap:20px;align-items:start}
 .pass-extra article{background:#232628;display:grid;grid-template-columns:34% 1fr;gap:18px 6%;padding:5%;border-radius:20px}
-.pass-extra img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:120px}
+.pass-extra img{width:100%;height:0;min-height:100%;object-fit:cover;object-position:center bottom;border-radius:12px}
 .pass-extra h4{margin:0;font-size:clamp(19px,1.6vw,27px);letter-spacing:-.025em;font-weight:400}
 #tickets .pass-extra .ticket-price{font-size:clamp(18px,1.45vw,24px);padding-top:6px}
 #tickets .pass-extra .buy{font-size:14px;padding:9px 16px;margin:16px 0 0}
-.pass-extra details{grid-column:1/-1;font-size:16px}
+#tickets .pass-extra details{grid-column:1/-1;font-size:16px;padding:0;border:0}#tickets .pass-extra details p{margin:0;font-size:15px}
 .pass-extra summary{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff25;padding-top:14px;cursor:pointer}
 .pass-extra summary::-webkit-details-marker{display:none}
 .pass-extra summary:after{content:'+';font-size:24px;line-height:1}
@@ -642,7 +642,7 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 #tickets .pass-extra li svg{width:24px;height:24px}
 #tickets .pass-extra ul{margin-top:12px}
 #tickets .ticket-note{padding-top:36px}
-@media(max-width:980px){.pass-main{padding:5%}.pass-extra>div{grid-template-columns:1fr}.pass-extra article{grid-template-columns:28% 1fr;padding:22px}.pass-extra img{max-height:150px}}
+@media(max-width:980px){.pass-main{padding:5%}.pass-extra>div{grid-template-columns:1fr}.pass-extra article{grid-template-columns:28% 1fr;padding:22px}}
 @media(max-width:720px){
 #tickets{padding-inline:14px}.pass-head{display:block;margin:0 8px 26px}.pass-head p{padding-top:12px}
 .pass-main{padding:20px 12px 8px;column-gap:12px}.pass-main img{border-radius:9px}
