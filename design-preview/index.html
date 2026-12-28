@@ -168,6 +168,7 @@ details.track-active .track-landscape .relief-route{stroke-dashoffset:0;transiti
 }
 @media(prefers-reduced-motion:reduce){.program details .track-preview,.program details .track,.program details .plus{transition:none!important}}
 
+.thermal-line{white-space:normal}.manifesto .split h2{font-size:clamp(34px,4.7vw,82px);margin-bottom:0;min-width:0}.manifesto .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}@media(max-width:720px){.manifesto .split{grid-template-columns:minmax(0,1fr)}.manifesto .split h2{font-size:clamp(34px,8vw,56px)}}
 </style>
 </head>
 <body>
@@ -201,7 +202,7 @@ details.track-active .track-landscape .relief-route{stroke-dashoffset:0;transiti
 <script>
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;if(reduce||coarse)return;
 const canvas=document.querySelector('#trail'),ctx=canvas.getContext('2d'),cursor=document.querySelector('.cursor'),letters=[],points=[];let dpr=1,w=0,h=0,x=-1000,y=-1000,last=0,inside=false;
-document.querySelectorAll('[data-thermal]').forEach(el=>{const aria=el.innerText;el.setAttribute('aria-label',aria);const lines=aria.split('\n');el.replaceChildren();for(const line of lines){let l=document.createElement('span');l.className='thermal-line';l.setAttribute('aria-hidden','true');for(const word of line.split(/(\s+)/)){let wd=document.createElement('span');if(word.trim())wd.className='thermal-word';for(const ch of Array.from(word)){const s=document.createElement('span');s.className='thermal-letter';s.textContent=ch;wd.append(s);letters.push({el:s,heat:0});}l.append(wd);}el.append(l);}});
+document.querySelectorAll('[data-thermal]').forEach(el=>{const aria=el.innerText;el.setAttribute('aria-label',aria);const lines=aria.split('\n');el.replaceChildren();for(const line of lines){let l=document.createElement('span');l.className='thermal-line';l.setAttribute('aria-hidden','true');for(const [index,word] of line.trim().split(/\s+/).entries()){if(index)l.append(document.createTextNode(' '));const wd=document.createElement('span');wd.className='thermal-word';for(const ch of Array.from(word)){const s=document.createElement('span');s.className='thermal-letter';s.textContent=ch;wd.append(s);letters.push({el:s,heat:0});}l.append(wd);}el.append(l);}});
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;inside=true;x=e.clientX;y=e.clientY;cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.style.opacity='1';const now=performance.now();const previous=points[points.length-1];if(!previous||Math.hypot(previous.x-x,previous.y-y)>3||now-last>45){points.push({x,y,t:now});last=now;}},{passive:true});
 document.addEventListener('pointerleave',()=>{inside=false;cursor.style.opacity='0';x=y=-1000});addEventListener('scroll',()=>{points.length=0},{passive:true});
