@@ -362,6 +362,20 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 @media(max-width:720px){.optical-main{aspect-ratio:2.05}.optical-program{float:none;width:100%;aspect-ratio:2.3;max-width:none;margin:17px 0 28px}.layer-band{margin:35px 0 48px}.optical-pane.pane-1{--bottom:10%}.optical-pane.pane-2{--bottom:4%}.optical-pane.pane-3{--bottom:0%}.optical-pane.pane-4{--bottom:-3%}}
 @media(prefers-reduced-motion:reduce){.optical-pane{will-change:auto;transform:scaleX(var(--flip,1)) scaleY(var(--tall,1))}}
 
+
+/* The planes share a continuous, cropped optical horizon rather than floating bases. */
+.optical-main{background:transparent;border-bottom:0;mask-image:linear-gradient(to bottom,#000 0%,#000 89%,transparent 100%)}
+.optical-main .pane-1{--bottom:-30%;--tall:1.72}
+.optical-main .pane-2{--bottom:-31%;--tall:1.44}
+.optical-main .pane-3{--bottom:-32%;--tall:1.26}
+.optical-main .pane-4{--bottom:-31%;--tall:1.08}
+.optical-program{mask-image:linear-gradient(to bottom,#000 0%,#000 86%,transparent 100%)}
+.optical-program .pane-1{--bottom:-25%;--tall:1.68}
+.optical-program .pane-2{--bottom:-26%;--tall:1.41}
+.optical-program .pane-3{--bottom:-27%;--tall:1.21}
+.optical-program .pane-4{--bottom:-28%;--tall:1.05}
+@media(max-width:720px){.optical-main .pane-1{--bottom:-19%;--tall:1.65}.optical-main .pane-2{--bottom:-22%;--tall:1.44}.optical-main .pane-3{--bottom:-24%;--tall:1.26}.optical-main .pane-4{--bottom:-24%;--tall:1.09}.optical-program .pane-1{--bottom:-22%}.optical-program .pane-2{--bottom:-22%}.optical-program .pane-3{--bottom:-24%}.optical-program .pane-4{--bottom:-24%}}
+
 </style>
 </head>
 <body>
@@ -486,7 +500,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible.s
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)), states=scenes.map(el=>({el,items:[...el.querySelectorAll('.optical-pane')],x:0,y:0,tx:0,ty:0,visible:false}));let raf=0;
 function draw(){raf=0;let moving=false;for(const st of states){if(!st.visible)continue;const r=st.el.getBoundingClientRect(),mid=r.top+r.height/2,p=clamp((innerHeight*.54-mid)/(innerHeight*.68),-1,1);
 st.x+=(st.tx-st.x)*.115;st.y+=(st.ty-st.y)*.115;if(Math.abs(st.x-st.tx)+Math.abs(st.y-st.ty)>.01)moving=true;
-const amp=Math.min(r.width*.043,48),lift=Math.min(r.height*.14,55);
+const amp=Math.min(r.width*.043,48),lift=Math.min(r.height*.075,32);
 st.items.forEach((pane,i)=>{const d=(i-1.5)/1.5; const x=d*(p*amp+st.x*amp*.74),y=d*(-p*lift+st.y*lift*.56);pane.style.setProperty('--px',x.toFixed(2)+'px');pane.style.setProperty('--py',y.toFixed(2)+'px')});
 }if(moving)raf=requestAnimationFrame(draw)}
 function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
