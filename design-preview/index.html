@@ -389,8 +389,8 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 .story-glass [data-story-pane="2"] image{filter:brightness(.97) saturate(.88)}
 .story-glass [data-story-pane="3"] image{filter:brightness(1.025) saturate(.79)}
 .story-route-under,.story-route-line{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.story-route-under{stroke:#f8f8f8;stroke-width:6.4;stroke-opacity:.55}
-.story-route-line{stroke:url(#story-route-gradient);stroke-width:3.85}
+.story-route-under{stroke:#f8f8f8;stroke-width:14;stroke-opacity:.55}
+.story-route-line{stroke:url(#story-route-gradient);stroke-width:12}
 .story-route-tip{fill:#6a6a6a;stroke:#f8f8f8;stroke-width:1.6;vector-effect:non-scaling-stroke}
 .story-copy{grid-column:1;grid-row:1;min-width:0}
 .story-step{min-height:clamp(460px,77svh,770px);padding:clamp(32px,8vh,82px) 0;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);margin:0;position:relative;min-width:0}
@@ -770,7 +770,7 @@ header{flex-wrap:wrap;row-gap:14px}
 }
 </style><style>
 .idea-terrain .peak{transition:color .18s linear}
-@media(max-width:760px){.idea-terrain{height:45vw}.peak text{font-size:30px;stroke-width:10px}.peak path{stroke-width:3}.iso-field{stroke-width:3}.iso-base path[stroke]{stroke-width:1.75}.idea-line{stroke-width:7}.iso-heat{stroke-width:3}}
+@media(max-width:760px){.idea-terrain{height:45vw}.peak text{font-size:30px;stroke-width:10px}.peak path{stroke-width:3}.iso-field{stroke-width:3}.iso-base path[stroke]{stroke-width:1.75}.idea-line{stroke-width:31}.iso-heat{stroke-width:3}}
 @media(max-width:520px){.peak text{display:none}.iso-field path:nth-child(even){display:none}.iso-field{stroke-width:4}}
 </style></head>
 <body>
@@ -782,9 +782,9 @@ header{flex-wrap:wrap;row-gap:14px}
 <svg class="mountain-art" viewBox="0 0 1000 563" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <defs><linearGradient id="ridge-gradient" gradientUnits="userSpaceOnUse" x1="988" y1="552" x2="281" y2="314"><stop offset="0" stop-color="#031273"/><stop offset="0.35" stop-color="#0504aa"/><stop offset="0.55" stop-color="#4f6bff"/><stop offset="0.69" stop-color="#d7f2fa"/><stop offset="0.83" stop-color="#f59e0b"/><stop offset="1" stop-color="#ff4800"/></linearGradient></defs>
 <image href="assets/hero-snow.webp" x="0" y="0" width="1000" height="563" preserveAspectRatio="none"/>
-<path id="ridge-track" d="M 988 552 L 956 541 L 922 530 L 896 522 L 866 511 L 836 501 L 809 491 L 780 478 L 750 467 L 724 454 L 698 447 L 675 437 L 648 428 L 625 419 L 600 413 L 573 405 L 550 399 L 524 393 L 499 389 L 474 379 L 452 369 L 429 363 L 405 361 L 385 355 L 364 347 L 344 339 L 326 330 L 307 319 L 292 314 L 281 314" fill="none" stroke="#777777" stroke-opacity=".22" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="ridge-active" d="M 988 552 L 956 541 L 922 530 L 896 522 L 866 511 L 836 501 L 809 491 L 780 478 L 750 467 L 724 454 L 698 447 L 675 437 L 648 428 L 625 419 L 600 413 L 573 405 L 550 399 L 524 393 L 499 389 L 474 379 L 452 369 L 429 363 L 405 361 L 385 355 L 364 347 L 344 339 L 326 330 L 307 319 L 292 314 L 281 314" fill="none" stroke="url(#ridge-gradient)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="ridge-head" transform="translate(281 314)"><circle class="head-ring" r="9" stroke="#ff4800" stroke-width="1" fill="none"/><circle r="3.15" fill="#ff4800"/></g>
+<path id="ridge-track" d="M1010 560 C934 533 827 498 750 467 S629 418 550 399 S473 365 411 362 S321 311 281 314" fill="none" stroke="#777777" stroke-opacity=".22" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="ridge-active" d="M1010 560 C934 533 827 498 750 467 S629 418 550 399 S473 365 411 362 S321 311 281 314" fill="none" stroke="url(#ridge-gradient)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="ridge-head" transform="translate(281 314)"><circle class="head-ring" r="15" stroke="#ff4800" stroke-width="1" fill="none"/><circle r="5.4" fill="#ff4800" stroke="#fff" stroke-width="1.7"/></g>
 </svg>
 <div class="hero-copy"><p class="kicker">11–14 МАРТА 2027 &nbsp; / &nbsp; АРХЫЗ</p><h1 data-thermal>Базовый лагерь<br>AI-индустрии</h1><div class="hero-meta"><p>Какой маршрут выбрать бизнесу?</p><p>Кэмп для C-level в AI, ML и Data.</p></div></div><div class="camp-clip"><a class="reel-start" href="assets/showreel.mp4" aria-haspopup="dialog" aria-label="Смотреть шоурил Snow BASE 2026"><video muted autoplay loop playsinline poster="assets/archive/14.webp" src="assets/reel-preview.mp4" aria-hidden="true"></video><i aria-hidden="true"></i></a><a href="https://southhub.ru/postreleases/snowbase-2026/" target="_blank" rel="noopener">Как прошёл<br>Snow BASE 2026 ↗</a></div></div>
 <div class="hero-foot"><span>Архыз, отель «Сосновый лес»</span><a href="#program">Смотреть программу ↓</a><a class="buy" href="#tickets">Участие ↗</a></div></section>
@@ -813,8 +813,8 @@ header{flex-wrap:wrap;row-gap:14px}
 <g class="iso-locks"></g>
 <g fill="none">
 <path class="iso-path" stroke="#333" stroke-width="2" stroke-dasharray="4 7"/>
-<path class="idea-line iso-path" stroke="url(#idea-cooling)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
-<g class="idea-pin" stroke="var(--hot)"><circle r="17" stroke-opacity=".75" stroke-width="2"/><circle r="9" fill="var(--hot)"/></g></g></svg>
+<path class="idea-line iso-path" stroke="url(#idea-cooling)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
+<g class="idea-pin" stroke="var(--hot)"><circle r="21" stroke-opacity=".8" stroke-width="2"/><circle r="7" stroke="white" stroke-width="2.4" fill="var(--hot)"/></g></g></svg>
 <div class="idea-row"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div>
 <div class="idea-end"><p>В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p>Люди определяют цели и отвечают за решения.</p></div>
 </section>
@@ -825,7 +825,7 @@ header{flex-wrap:wrap;row-gap:14px}
 <g data-story-pane="2" transform="translate(42 144) scale(.91 .99)"><image width="1000" height="330" href="assets/optical-glass.webp" opacity=".59"/></g>
 <g data-story-pane="3" transform="translate(12 180) scale(.93 .96)"><image width="1000" height="330" href="assets/optical-glass.webp" opacity=".78"/></g>
 </g><g class="story-route" transform="translate(12 180) scale(.93 .96)">
-<path class="story-route-under" d="M80 267L700 62"/><path class="story-route-line" d="M80 267L700 62"/><circle class="story-route-tip" cx="700" cy="62" r="6.8"/></g></svg></div></div><div class="story-copy">
+<path class="story-route-under" d="M80 267L700 62"/><path class="story-route-line" d="M80 267L700 62"/><circle class="story-route-tip" cx="700" cy="62" r="8"/></g></svg></div></div><div class="story-copy">
 <article class="story-step story-intro"><p class="kicker">ДЕЛОВАЯ ПРОГРАММА</p><h2 data-thermal>Четыре взгляда<br>на AI</h2><p class="intro">Одна повестка глазами разных участников компании: от совета директоров до исследовательских команд. Четыре блока за два дня, каждый завершается дискуссионной панелью.</p></article>
 <article class="story-step"><div class="story-track"><h3>BOARD</h3><p class="story-sub">Стратегия и экономика</p></div><h4>Во что инвестировать и как измерить эффект?</h4><p class="story-desc">Экономика AI, P&L, EBITDA, инвестиции, критерии продолжения проектов и новые бизнес-модели.</p><details class="story-topics"><summary>Темы программы <span>+</span></summary><ul><li><strong>Решения об инвестициях в ИИ</strong><p>Как оценить полную стоимость ИИ, эффект на P&L и EBITDA? Когда продолжать или останавливать проект?</p></li><li><strong>Борьба за клиента в мире агентов</strong><p>Как удержать клиента, если он приходит через своего агента, а корпоративный канал становится не нужен?</p></li><li><strong>Новые бизнес-модели благодаря ИИ</strong><p>Что впервые становится возможным? Запускать новые модели внутри компании или за её пределами?</p></li></ul></details></article>
 <article class="story-step"><div class="story-track"><h3>IT</h3><p class="story-sub">Технологии и инфраструктура</p></div><h4>Как масштабировать AI в продакшене?</h4><p class="story-desc">Агенты в проде, AI-PDLC, архитектура, данные, инфраструктура и безопасность.</p><details class="story-topics"><summary>Темы программы <span>+</span></summary><ul><li><strong>Между демо и продом</strong><p>Почему агентные пилоты застревают и какие ошибки видны только на реальном процессе?</p></li><li><strong>Выбор инструмента</strong><p>Где уместен Gen AI, а где достаточно автоматизации, классического ML или перестройки процесса?</p></li><li><strong>AI PDLC: от требований до релиза</strong><p>Как связать требования, код, тесты и релиз?</p></li><li><strong>Vibe coding: качество и риски</strong><p>Как проверять сгенерированный код и находить уязвимости?</p></li><li><strong>Права агентов и допуск в прод</strong><p>Что агент может читать, менять и запускать? Кто отвечает и какие эвалы нужны?</p></li><li><strong>Оркестрация агентов</strong><p>Какие платформы позволяют строить и управлять агентными решениями?</p></li><li><strong>Кибербезопасность в эпоху ИИ</strong><p>Какие новые риски открывают агентные системы и как вовремя обнаружить инциденты?</p></li><li><strong>Корпоративная память и данные</strong><p>Как оцифровать знания и какие данные недооценивают компании?</p></li><li><strong>Инфраструктура и инференс</strong><p>Подписки, on-prem, гибрид, стоимость токенов и доступ к моделям.</p></li><li><strong>Утечки, теневой ИИ и данные</strong><p>Как выявить использование внешних инструментов и утечки, если запреты не работают?</p></li></ul></details></article>
@@ -1079,8 +1079,9 @@ function drawTrail(){
  const path=new Path2D(curve(samples));
  ctx.clearRect(0,0,canvas.width,canvas.height);
  ctx.lineCap='round';ctx.lineJoin='round';
- ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.62)';ctx.stroke(path);
- ctx.lineWidth=3.2;ctx.strokeStyle='#0504aa';ctx.stroke(path);
+ const ribbon=Math.max(8,scale*22);
+ ctx.lineWidth=ribbon+2;ctx.strokeStyle='rgba(255,255,255,.62)';ctx.stroke(path);
+ ctx.lineWidth=ribbon;ctx.strokeStyle='#0504aa';ctx.stroke(path);
  const p=reduced.matches?1:Math.min(1,phase*1.14);
  const u=p*(samples.length-1),k=Math.min(samples.length-2,Math.floor(u)),f=u-k;
  const [x,y]=[0,1].map(axis=>{
@@ -1102,9 +1103,9 @@ function drawTrail(){
   const right=left.map((v,j)=>mix(v,mid[j],t));
   trail.bezierCurveTo(...left,...right,...(n===k?[x,y]:c))
  }
- ctx.strokeStyle=glow;ctx.lineWidth=3.6;ctx.stroke(trail);ctx.restore();
+ ctx.strokeStyle=glow;ctx.lineWidth=ribbon+.5;ctx.stroke(trail);ctx.restore();
  ctx.save();ctx.globalAlpha=reduced.matches?1:Math.min(1,phase*22,(1-phase)*9);
- ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#ff4800';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.2;ctx.stroke();ctx.restore()
+ ctx.beginPath();ctx.arc(x,y,ribbon*.29,0,Math.PI*2);ctx.fillStyle='#ff4800';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.2;ctx.stroke();ctx.restore()
 }
 let target=0;
 function tick(now){
@@ -1354,7 +1355,9 @@ document.querySelectorAll('#committee .portrait').forEach(box=>{
  }
  const y=(x,d)=>321+d*.57735-height(x,d);
  const pt=(x,d)=>round(x)+','+y(x,d).toFixed(1);
- const ridge=Array.from({length:201},(_,i)=>pt(i*8,0)).join(' ');
+ let ridge=pt(0,0);
+ for(let x=8;x<1600;x+=8)ridge+='Q'+pt(x,0)+' '+(x+4)+','+((y(x,0)+y(x+8,0))/2).toFixed(1);
+ ridge+='L'+pt(1600,0);
  let heat='',mesh='',arrows='',labels='';
  for(let i=-14;i<20;i++){
   const d=i*12;
