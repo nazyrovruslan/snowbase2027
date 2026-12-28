@@ -772,7 +772,7 @@ function draw(){
  pending=false;
  const rect=art.getBoundingClientRect(),t=(innerHeight-rect.top)/(innerHeight+rect.height);
  const phase=reduce.matches?0:Math.sin(Math.PI*Math.max(0,Math.min(1,t)));
- slices.forEach((s,i)=>s.setAttribute('transform','translate('+((i%3===0?36:i%3===1?-31:9)*phase)+' '+(Math.cos(i*1.6)*19*phase)+')'))
+ slices.forEach((s,i)=>s.setAttribute('transform','translate('+((i%3===0?10:i%3===1?-9:3)*phase)+' '+(Math.cos(i*1.6)*22*phase)+')'))
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduce.addEventListener('change',schedule);draw()
