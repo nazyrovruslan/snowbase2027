@@ -738,6 +738,9 @@ a.buy:is(:hover,:focus-visible,:active){background:white;color:#111}
 #faq p a.buy{color:#111}
 #faq p a.buy:hover{color:#fff}
 @media(min-width:721px){
+.hero-stage .camp-clip{top:48%;bottom:auto;width:calc((100% - 2 * var(--gutter) - 2 * var(--gap-x)) / 3);min-width:0}
+.hero-stage .camp-clip a:last-child{font-size:clamp(12px,1.05vw,19px)}
+.hero-stage .camp-clip .reel-start,.hero-stage .camp-clip .reel-start video{border-radius:0}
 .hero-copy,.hero-foot,.idea-row,.idea-end{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap-x);row-gap:0}
 .hero-copy .kicker{grid-column:1/-1}
 .hero-copy h1{grid-column:1/9}
