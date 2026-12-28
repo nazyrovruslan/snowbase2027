@@ -35,7 +35,10 @@ jobs:
           --canonical https://southhub.ru/snowbase/
           --noindex
       - name: Include independent design preview
-        run: cp -r design-preview export/static/design-preview
+        run: |
+          cp -r design-preview export/static/design-preview
+          cat preview-media/showreel.part-?? > export/static/design-preview/assets/showreel.mp4
+          test "$(git hash-object export/static/design-preview/assets/showreel.mp4)" = 30ae017051c86171b80902665afd14daf1005c0d
       - uses: actions/upload-pages-artifact@v3
         with:
           path: export/static
