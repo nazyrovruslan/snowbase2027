@@ -535,8 +535,14 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 </style><style>
 #committee .portrait{display:block;position:relative;overflow:hidden;aspect-ratio:.66;margin-bottom:14px}
 #committee .portrait img{height:100%;margin:0}
-#committee .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s ease;background:radial-gradient(circle at var(--px,50%) var(--py,50%),#ff8250 0%,#ffb481 18%,#f6dcc6 37%,#c9e5f3 60%,#80b7da 82%,#5584ab 100%);-webkit-mask:var(--sky) center/cover no-repeat;mask:var(--sky) center/cover no-repeat}
-#committee .portrait.lit::after{opacity:1}
+#committee{background:#fff;color:#111;--route-red:#ed151b}
+#committee .portrait{overflow:visible;background:white}
+#committee .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:white;-webkit-mask:var(--sky,linear-gradient(transparent,transparent)) center/cover no-repeat;mask:var(--sky,linear-gradient(transparent,transparent)) center/cover no-repeat}
+#committee .signature{position:absolute;top:0;left:0;width:calc(100% + var(--gap));height:100%;overflow:visible;pointer-events:none;z-index:2;stroke:var(--route-red);stroke-width:2.1;stroke-linecap:round;fill:none}
+#committee :is(h2,h3,p){color:#111}
+.route-spiral{height:225vh;height:225svh;background:white}
+.route-spiral canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh}
+@media(prefers-reduced-motion:reduce){.route-spiral{height:48vh}.route-spiral canvas{height:100%;position:static}}
 @media(prefers-reduced-motion:reduce){#committee .portrait::after{transition:none}}
 </style><style>
 @media(min-width:721px){
@@ -728,6 +734,7 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 <div class="idea-row"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div>
 <div class="idea-end"><p>В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p>Люди определяют цели и отвечают за решения.</p></div>
 </section>
+<div id="route" class="route-spiral" aria-hidden="true"><canvas></canvas></div>
 <section class="program" id="program"><div class="program-story"><div class="story-stage" aria-hidden="true"><div class="story-stage-inner"><svg class="story-landscape" viewBox="0 0 1000 535" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="story-fade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="story-mask-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".79" stop-color="#fff"/><stop offset=".98" stop-color="#000"/></linearGradient><mask id="story-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="535"><rect width="1000" height="535" fill="url(#story-mask-gradient)"/></mask><linearGradient id="story-route-gradient" gradientUnits="userSpaceOnUse" x1="80" y1="267" x2="700" y2="62"><stop offset="0" stop-color="#587F9C"/><stop offset=".40" stop-color="#9BBFCB"/><stop offset=".65" stop-color="#D9B3A2"/><stop offset=".86" stop-color="#E77D57"/><stop offset="1" stop-color="#D95C3D"/></linearGradient></defs>
 <g mask="url(#story-mask)" class="story-glass">
 <g data-story-pane="0" transform="translate(200 66) scale(.8 1.18)"><image width="1000" height="330" href="assets/optical-glass.webp" opacity=".77"/></g>
@@ -1190,20 +1197,20 @@ function makeMask(img){
  ctx.putImageData(out,0,0);
  const mask='url('+canvas.toDataURL()+')';masks.set(key,mask);return mask
 }
-document.querySelectorAll('#committee .portrait').forEach(box=>{
+// Each segment meets the next at the same height and tangent, even across the loop.
+const strokes=[
+ 'M0 128 C18 128 25 139 45 131 S69 107 58 108 C42 110 64 134 100 134',
+ 'M0 134 C21 134 32 115 56 119 S79 138 100 138',
+ 'M0 138 C18 138 23 126 36 127 S48 140 57 133 S65 109 76 112 S79 126 100 126',
+ 'M0 126 C24 126 51 142 70 134 S90 113 81 114 S77 132 100 132',
+ 'M0 132 C20 132 29 112 39 118 S44 141 56 137 S79 124 100 124',
+ 'M0 124 C19 124 26 137 48 137 S81 128 100 128'
+];
+document.querySelectorAll('#committee .portrait').forEach((box,i)=>{
  const img=box.querySelector('img');
- function light(e){
-  if(e.pointerType==='touch')return;
-  if(!box.style.getPropertyValue('--sky')){
-    const mask=makeMask(img);if(!mask)return;
-    box.style.setProperty('--sky',mask);
-  }
-  const r=box.getBoundingClientRect();
-  box.style.setProperty('--px',(e.clientX-r.left)+'px');box.style.setProperty('--py',(e.clientY-r.top)+'px');
-  box.classList.add('lit')
- }
- box.addEventListener('pointerenter',light);box.addEventListener('pointermove',light);
- for(const event of ['pointerleave','pointercancel'])box.addEventListener(event,()=>box.classList.remove('lit'))
+ const whiten=()=>box.style.setProperty('--sky',makeMask(img));
+ if(img.complete)whiten();else img.addEventListener('load',whiten,{once:true});
+ box.insertAdjacentHTML('beforeend','<svg class="signature" aria-hidden="true" viewBox="0 0 100 152" preserveAspectRatio="none"><path d="'+strokes[i%strokes.length]+'"/></svg>');
 });
 })();
 </script><script>
@@ -1263,5 +1270,40 @@ document.querySelectorAll('#committee .portrait').forEach(box=>{
  }
  function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);reduce.addEventListener('change',refresh);draw()
+})();
+</script><script>
+(()=>{
+ const root=document.querySelector('#route.route-spiral'),canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ let frame=0,prev=-1;
+ function paint(){
+  frame=0;
+  const r=root.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,1.6);
+  if(!w||!h)return;
+  const progress=reduced.matches?1:Math.min(1,Math.max(0,(h*.77-r.top)/(r.height-.36*h)));
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);prev=-1;
+  }
+  if(prev===progress)return;
+  prev=progress;
+  ctx.setTransform(d,0,0,d,w*d/2,h*d/2);ctx.clearRect(-w,-h,2*w,2*h);
+  const reach=Math.hypot(w,h)*.58,turns=6.25,angle=turns*2*Math.PI;
+  const end=Math.sqrt(progress)*angle,step=Math.PI/55;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  let x=0,y=0;
+  for(let i=0;i<end;i+=step){
+   const t=Math.min(end,i+step),u=t/angle,radius=reach*u;
+   const nx=radius*Math.cos(t),ny=radius*Math.sin(t);
+   const cold=Math.min(1,(progress-u*u)*4.8);
+   ctx.strokeStyle='rgb('+[237-147*cold,21+122*cold,27+147*cold].map(Math.round).join(',')+')';
+   ctx.lineWidth=2+reach/turns*.72*u*u;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();x=nx;y=ny;
+  }
+  ctx.fillStyle='#ed151b';ctx.beginPath();ctx.arc(x,y,Math.max(6,ctx.lineWidth*.57),0,Math.PI*2);ctx.fill();
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(paint)}
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',queue);paint();
 })();
 </script></body></html>
