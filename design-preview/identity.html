@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snow BASE 2027 · Айдентика</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;font:18px/1.45 Arial,sans-serif;color:#0b1255}main{width:min(90%,1250px);margin:auto;padding:5vw 0}header,.pair,.passes,.colors{display:grid;grid-template-columns:repeat(2,1fr);gap:2vw}header{align-items:center}h1,h2{font-weight:550;letter-spacing:-.055em;line-height:1;margin:24px 0}h1{font-size:clamp(48px,7vw,114px)}h2{font-size:clamp(28px,4vw,60px);margin-top:7vw}small{font:13px monospace;letter-spacing:.06em}svg{display:block;width:100%;height:auto}header svg{width:85%;margin:auto}.colors{grid-template-columns:repeat(5,1fr);gap:0}.colors div{padding:10vw 1vw 1vw;font:clamp(10px,1.3vw,20px) monospace}a{color:inherit;text-underline-offset:5px}p{max-width:740px}.art{background:white;display:grid;place-items:center;aspect-ratio:1.55}.art svg{width:50%}figure{margin:0}figcaption{margin:12px 0 24px;font-size:15px}.stage{background:#0b1255}.stage svg{width:100%}footer{margin-top:6vw;border-top:1px solid #bbc6e0;padding:24px 0}@media(max-width:680px){header,.pair,.passes{grid-template-columns:1fr}header svg{width:68%}body{font-size:16px}h2{margin-top:48px}}
+</style><main><header><div><small>SOUTH HUB　/　АРХЫЗ　/　11–14.03.27</small><h1>Snow BASE<br>Тепло встреч</h1><p>Холодные линии складываются в горный рельеф. В месте встречи появляется тёплый свет. Диск и шесть полос образуют знак, который работает и в одном цвете.</p><a href="./">Открыть сайт ↗</a></div><div id="cover"></div></header>
+<h2>Температура</h2><div class="colors"></div><p>Индиго и белый — основа. Голубой обозначает пройденный путь, оранжевый — точку, где сейчас происходит действие. Для мелкого текста используем индиго на светлом фоне или белый на тёмном.</p>
+<h2>Знак и моушн</h2><div class="pair" id="marks"></div><p>В анимации свет проходит через неподвижный контур за восемь секунд и возвращается. На статичных носителях оставляем тёплую полосу на границе неба и рельефа.</p>
+<h2>Пропуска</h2><div class="passes"></div><p>Категорию дублируют код и полное название. При адаптации на бейдж оставьте оборот для имени, компании и данных регистрации.</p>
+<h2>Сцена и декор</h2><div id="stage"></div><p>Для сцены верхнюю часть диска можно сделать световым коробом, шесть полос — отдельными панелями с подсветкой. Сохраняйте просветы между деталями. Для плоттера и трафарета используйте одноцветный SVG.</p>
+<footer><small>ПРОБНАЯ ВЕРСИЯ　/　RGB</small><p>Векторные эскизы с редактируемым текстом в IBM Plex Sans. Перед производством проверьте цветопробу, переведите текст в кривые и согласуйте с подрядчиком размеры, вылеты, минимальные зазоры и крепления.</p></footer></main>
+<script>const tones=['#0B1255','#1655D8','#A4C8EB','#FFD0A4','#FF5900'];
+const types=[['AI','All Inclusive','#ffba7d','#ff5900','#0b1255'],['ST','Standard','#a4c8eb','#1655d8','#080e47'],['SP','Спутник','#ffe3cc','#ff966f','#952845'],['JR','Junior','#c4f5ff','#49b4f1','#0638bc']];
+const gradient=(id,colors)=>'<linearGradient id="'+id+'" x2="0%" y2="100%">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+function sun(id,ink='',colors=[tones[1],tones[2],tones[3],tones[4],tones[4],tones[1],tones[0]],animate=false){
+ const x=y=>Math.sqrt(10000-y*y);
+ function ridge(y,back=false){
+  const k=(100-y)/100,w=x(y),p=[[ -w,y],[-w*.53,y+8*k],[-w*.31,y-27*k],[0,y-9*k],[w*.31,y+9*k],[w*.57,y+5*k],[w,y]];
+  if(back)p.reverse();
+  return p.map(([a,b],i)=>(i===0?'':i===1||i===4?' C':' ')+a.toFixed(3)+' '+b.toFixed(3)).join('');
+ }
+ let d='M'+ridge(0)+' A100 100 0 0 0 -100 0Z';
+ for(const [a,b] of [[5,22],[27,41],[46,58],[63,73],[78,86],[91,97]]){
+  d+=' M'+ridge(a)+' A100 100 0 0 1 '+ridge(b,true)+' A100 100 0 0 1 '+ridge(a).split(' C')[0]+'Z';
+ }
+ const grad=gradient(id,colors).replace('</linearGradient>',(animate?'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;0 -.22;0 0" dur="8s" repeatCount="indefinite"/>':'')+'</linearGradient>');
+ return (ink?'':'<defs>'+grad+'</defs>')+'<path d="'+d+'" fill="'+(ink||'url(#'+id+')')+'"/>';
+}
+function svg(w,h,inside){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'+inside+'</svg>'}
+const mark=(id,ink,animated)=>svg(210,210,'<g transform="translate(105 105)">'+sun(id,ink,undefined,animated)+'</g>');
+function label(x,y,size,words,weight=500,anchor='start'){
+ return '<text font-family="IBM Plex Sans,Arial,sans-serif" fill="white" x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+words+'</text>'
+}
+function pass(i,id){
+ const [code,name,a,b,c]=types[i];
+ const lines=Array.from({length:18},(_,j)=>'<path d="M-10 '+(238+j*8)+' C158 '+(265+j*8)+' 160 '+(105+j*15)+' 305 '+(199+j*9)+' S510 '+(288+j*5)+' 620 '+(167+j*12)+'" fill="none" stroke="white" stroke-width="1.25" opacity=".52"/>').join('');
+ return svg(600,384,'<defs>'+gradient(id,[c,c,b,a,c])+'</defs><rect width="600" height="384" fill="url(#'+id+')"/>'+lines+'<g transform="translate(488 104) scale(.71)">'+sun('', '#fff')+'</g>'+label(30,46,22,'SNOW BASE  /  2027',650)+label(30,170,113,code,600)+'<path d="M27 303H573" stroke="#fff" stroke-dasharray="4 6"/><rect y="308" width="600" height="76" fill="'+c+'"/>'+label(28,357,30,name,600)+label(574,355,19,'11–14 МАРТА',500,'end'));
+}
+
+function add(where,art,name,title,cls=''){
+ const el=document.createElement('figure');
+ el.innerHTML='<div class="'+cls+'">'+art+'</div><figcaption><a download="snow-base-'+name+'.svg">↓ '+title+' · SVG</a></figcaption>';
+ el.querySelector('a').href=URL.createObjectURL(new Blob([art],{type:'image/svg+xml;charset=utf-8'}));
+ document.querySelector(where).append(el);
+}
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelector('#cover').innerHTML=mark('coverSun','',motion);
+document.querySelector('.colors').innerHTML=tones.map((v,i)=>'<div style="background:'+v+';color:'+(i<2?'white':'#0b1255')+'">'+v+'</div>').join('');
+add('#marks',mark('flat','#0B1255',false),'mono','Одноцветный знак','art');
+add('#marks',mark('print','',false),'sun','Градиентный знак','art');
+types.forEach((v,i)=>add('.passes',pass(i,'pass'+i),v[0],v[1]));
+function stage(animated){return svg(1920,720,'<rect width="1920" height="720" fill="#080d39"/><g transform="translate(1450 360) scale(3.1)">'+sun('light','',undefined,animated)+'</g>'+label(96,108,32,'SOUTH HUB     /     АРХЫЗ',500)+label(82,398,166,'Snow BASE',650)+label(96,610,46,'11–14 марта 2027',500))}
+add('#stage',stage(false),'stage','Сценический экран','stage');
+add('#stage',mark('loop','',true),'loop','Анимация знака · 8 секунд','art');
+if(!motion)document.querySelector('#stage .art').innerHTML=mark('still','',false);
+</script></html>
