@@ -59,13 +59,12 @@ details{border-top:1px solid var(--line);padding:48px 0;pointer-events:auto}deta
 
 .audience-strip{background:#142630;color:#f8fafc;padding:clamp(28px,2.2vw,42px) 0 clamp(32px,3vw,58px);overflow:hidden;pointer-events:auto}
 .audience-label{margin:0 clamp(28px,7.5vw,150px) clamp(17px,2.3vw,45px);font-size:clamp(12px,1.3vw,24px);letter-spacing:.06em;color:#d9e6ef}
-.audience-window{overflow:hidden;outline-offset:-3px}
-.audience-ticker{display:flex;width:max-content;transform:translateX(0);animation:audience-loop 38s linear infinite;will-change:transform}
+.audience-window{overflow-x:auto;overflow-y:hidden;outline-offset:-3px;touch-action:auto;overscroll-behavior-x:none;overflow-anchor:none;scrollbar-width:none;scroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-overflow-scrolling:touch;pointer-events:auto;padding-block:12px;margin-block:-12px}
+.audience-window::-webkit-scrollbar{display:none}
+@media(pointer:fine){.audience-window,.audience-window *{cursor:grab!important}.audience-window.dragging,.audience-window.dragging *{cursor:grabbing!important}}
+.audience-ticker{display:flex;width:max-content}
 .audience-copy{display:flex;align-items:center;gap:clamp(24px,2.6vw,50px);padding-right:clamp(24px,2.6vw,50px);flex:none;font-size:clamp(42px,4vw,76px);letter-spacing:-.02em;white-space:nowrap;line-height:1.04}
 .audience-copy b{font-size:.46em;color:#E08A65;font-weight:400}
-.audience-window:hover .audience-ticker,.audience-window:focus-within .audience-ticker{animation-play-state:paused}
-@keyframes audience-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.audience-ticker{animation:none;will-change:auto}.audience-window{overflow-x:auto}.audience-copy[aria-hidden=true]{display:none}}
 
 .track-preview{display:block;position:relative;isolation:isolate;width:min(100%,520px);aspect-ratio:5/2;margin-top:22px;overflow:hidden}
 .track-preview .track-route{position:absolute;inset:0;width:85%;height:100%;margin:auto 0;opacity:1;transition:opacity .32s ease;z-index:1}
@@ -105,7 +104,6 @@ details.track-active .track-preview .track-route{opacity:0;visibility:hidden;fil
 .audience-copy{font-size:clamp(26px,2.3vw,44px);gap:clamp(16px,1.65vw,32px);padding-right:clamp(16px,1.65vw,32px);color:var(--ink)}
 .audience-copy b{font-size:.46em}
 .audience-window{width:100%;min-width:0;mask-image:none}
-.audience-ticker{animation-duration:44s}
 .format-heading{display:grid;grid-template-columns:1fr .65fr;gap:50px;align-items:center;margin-bottom:clamp(55px,6vw,120px)}
 .layer-mark{display:block;width:100%;height:auto;max-width:640px;margin:auto}
 .format-block .split p{font-size:clamp(20px,2.4vw,36px)}
@@ -710,7 +708,7 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 </svg>
 <div class="hero-copy"><p class="kicker">11–14 МАРТА 2027 &nbsp; / &nbsp; АРХЫЗ</p><h1 data-thermal>Базовый лагерь<br>AI-индустрии</h1><div class="hero-meta"><p>Какой маршрут выбрать бизнесу?</p><p>Кэмп для C-level в AI, ML и Data.</p></div></div><div class="camp-clip"><a class="reel-start" href="assets/showreel.mp4" aria-haspopup="dialog" aria-label="Смотреть шоурил Snow BASE 2026"><video muted autoplay loop playsinline poster="assets/archive/14.webp" src="assets/reel-preview.mp4" aria-hidden="true"></video><i aria-hidden="true"></i></a><a href="https://southhub.ru/postreleases/snowbase-2026/" target="_blank" rel="noopener">Как прошёл<br>Snow BASE 2026 ↗</a></div></div>
 <div class="hero-foot"><span>Архыз, отель «Сосновый лес»</span><a href="#program">Смотреть программу ↓</a><a class="buy" href="#tickets">Участие ↗</a></div></section>
-<section class="audience-strip" aria-label="Для кого: CEO, CIO, CTO, CPO, CDO, CISO, Head of AI, Head of ML, Head of Analytics"><p class="audience-label">ДЛЯ КОГО</p><div class="audience-window" tabindex="0" aria-label="Роли участников"><div class="audience-ticker"><div class="audience-copy"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div><div class="audience-copy" aria-hidden="true"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div></div></div></section>
+<section id="audience" class="audience-strip" aria-label="Для кого: CEO, CIO, CTO, CPO, CDO, CISO, Head of AI, Head of ML, Head of Analytics"><p class="audience-label">ДЛЯ КОГО</p><div class="audience-window" tabindex="0" aria-label="Роли участников"><div class="audience-ticker"><div class="audience-copy"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div><div class="audience-copy" aria-hidden="true"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div></div></div></section>
 <section class="manifesto" id="idea">
 <div class="idea-row"><h2 data-thermal>AI меняет<br>бизнес</h2><p>Трансформируются бизнес-процессы, команды и роли. <span>Но экономика внедрения и новые модели управления пока не ясны.</span></p></div>
 <svg class="idea-terrain" viewBox="0 0 1600 478" aria-hidden="true" preserveAspectRatio="none">
@@ -1090,8 +1088,8 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
 modal.onclose=()=>video.pause();
 })();
 </script><script>
-(()=>{
-const rail=document.querySelector('.pc-scroll'),track=rail.firstElementChild,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.pc-scroll,.audience-window').forEach(rail=>{
+const track=rail.firstElementChild,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const cards=Array.from(track.children),hover=matchMedia('(hover:hover)');
 const middle=3;
 for(let n=0;n<middle*2;n++){
@@ -1178,7 +1176,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])rail.addEv
 
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;update()}).observe(rail);
 reduce.addEventListener('change',update);
-})();
+});
 </script><script>
 (()=>{
 const art=document.querySelector('.stat-number'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
