@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://southhub.ru/snowbase/">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow BASE 2027 — Thermal Cursor</title>
+<style>
+:root{--snow:#f4f6f7;--ink:#15232f;--sub:#526778;--line:#cbd6da;--ice:#b8d3e3;--blue:#5e91b2;--hot:#f37645;--warm:#f8a36f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--snow);font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:400}
+a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:8px}a:hover{color:#bb4722}
+header{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:31px clamp(28px,7.5vw,150px);position:relative;z-index:2}
+.brand{font-size:clamp(18px,2.1vw,30px);letter-spacing:-.08em;font-weight:800;line-height:.95}.brand small{display:block;font-size:.40em;letter-spacing:0;margin-top:8px}
+nav{display:flex;gap:clamp(18px,2.7vw,50px);font-size:15px;align-items:center}nav a:last-child{text-decoration:underline;text-underline-offset:7px}
+main{position:relative;z-index:2;pointer-events:none}main a,main summary{pointer-events:auto}
+section{padding:clamp(100px,13vw,230px) clamp(28px,7.5vw,150px);position:relative}
+.hero{padding-top:clamp(85px,9vw,180px);min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(62px,9vw,165px);padding-bottom:90px}
+.kicker{font-size:clamp(14px,1.3vw,23px);color:var(--sub);letter-spacing:.025em;margin:0}
+h1,h2,p{margin:0;font-weight:400}h1{font-size:clamp(56px,8.5vw,164px);line-height:1.04;letter-spacing:-.045em;max-width:100%;margin-bottom:0}h2{font-size:clamp(49px,6.4vw,112px);line-height:1.04;letter-spacing:-.045em}
+.thermal-letter{transition:color .12s linear;white-space:pre}.thermal-word{display:inline-block;white-space:nowrap} .thermal-line{display:block}
+.hero-meta,.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,14vw,255px);align-items:start}
+.hero-meta p{font-size:clamp(19px,2.1vw,35px);line-height:1.35}.hero-meta p:first-child{color:var(--sub)}
+.hero-foot{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding-top:20px;gap:22px;font-size:16px;color:var(--sub)}
+.buy{background:var(--hot);color:var(--ink);padding:18px 32px;display:inline-block;border-radius:4px;white-space:nowrap}.buy:hover{background:#ff986e;color:var(--ink)}
+.manifesto{padding-top:clamp(120px,13vw,220px)}.manifesto h2{margin-bottom:90px}.split p{font-size:clamp(22px,2.4vw,40px);line-height:1.36}.split p:nth-child(2){color:var(--sub)}.path-space{height:clamp(200px,30vw,430px);width:100%;display:block;overflow:visible}.path-space path{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.path-space circle{fill:var(--hot)}
+.program h2{margin:40px 0 52px}.program .intro{color:var(--sub);font-size:clamp(20px,2vw,34px);max-width:900px;margin-bottom:100px}
+details{border-top:1px solid var(--line);padding:48px 0;pointer-events:auto}details:last-child{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:1fr 1fr auto;gap:40px;list-style:none;cursor:pointer;align-items:start}summary::-webkit-details-marker{display:none}.track{font-size:clamp(30px,4vw,67px);line-height:1;letter-spacing:-.04em}.track small{display:block;font-size:18px;letter-spacing:0;margin-top:16px;color:var(--sub)}.question{font-size:clamp(20px,2.4vw,35px);line-height:1.3}.plus{font-size:30px;color:var(--hot)}details[open] .plus{transform:rotate(45deg)}details p{font-size:clamp(18px,1.65vw,27px);line-height:1.5;color:var(--sub);margin:35px 0 0 50%;max-width:660px}
+.dark{background:#101e2b;color:#f4f6f7;z-index:3}.dark h2{max-width:1300px}.dark .kicker{color:#b8d3e3}.dark p{margin-top:50px;color:#d7e5ed;font-size:clamp(22px,2.8vw,42px);max-width:900px;line-height:1.35}.dark a{margin-top:100px;display:inline-block;color:#fff;border-bottom:1px solid #fff;padding-bottom:8px}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}.cursor{position:fixed;width:12px;height:12px;background:var(--hot);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);z-index:5;opacity:0}.cursor.ring:before{content:"";position:absolute;inset:-56px;border:1px solid var(--hot);border-radius:50%;opacity:.6}
+@media(max-width:720px){header{padding:25px 28px}nav a:not(:last-child){display:none}.hero{padding-top:90px;gap:68px}.hero-meta,.split{grid-template-columns:1fr;gap:36px}.hero-foot{flex-wrap:wrap}.hero-foot a:first-of-type{display:none}.manifesto h2{margin-bottom:60px}summary{grid-template-columns:1fr auto;gap:12px}.question{grid-column:1;grid-row:2}.plus{grid-column:2;grid-row:1}details p{margin-left:0}details{padding:34px 0}.program .intro{margin-bottom:65px}section{padding:100px 28px}.path-space{height:160px}}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){html{scroll-behavior:auto}.thermal-letter{transition:none}#trail,.cursor{display:none!important}}
+
+/* Mountain hero / thermal ascent */
+.hero{padding:0 0 clamp(58px,7vw,140px);display:block;min-height:0}
+.hero-stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;min-height:520px;pointer-events:auto;background:#487aaa}
+.mountain-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+.hero-copy{position:relative;padding:clamp(38px,5vw,110px) clamp(28px,7.5vw,150px) 0}
+.hero-copy .kicker{color:#f4f6f7;margin-bottom:clamp(24px,4.2vw,80px)}
+.hero-copy h1{color:#f8fafc;margin-bottom:clamp(24px,5vw,94px)}
+.hero-copy .hero-meta{color:#102b42}
+.hero-copy .hero-meta p,.hero-copy .hero-meta p:first-child{color:#102b42;font-size:clamp(17px,1.8vw,33px)}
+.hero-copy .thermal-line:last-child .thermal-word:first-child .thermal-letter:nth-child(-n+2){color:#ff7949}
+.hero-foot{margin:20px clamp(28px,7.5vw,150px) 0}
+#ridge-head .head-ring{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.85}65%{transform:scale(1.7);opacity:.1}}
+.route-layer{display:block;width:100%;height:auto;margin:40px 0 70px;overflow:visible}
+.route-layer path,.track-route path{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.track-route{display:block;width:min(78%,290px);height:44px;margin-top:18px;overflow:visible}
+.track-route path{transition:stroke-width .2s,opacity .2s}
+
+.program-graphic{float:right;width:36%;max-width:560px;height:auto;margin:-25px 0 16px 35px}
+.dark .route-layer{margin:60px 0 55px}
+@media(max-width:720px){.hero-stage{aspect-ratio:unset;min-height:620px}.hero-copy{padding-top:48px}.hero-copy h1{font-size:clamp(42px,8.5vw,64px);line-height:1.04}.hero-copy .hero-meta{gap:16px;max-width:80%}.hero-copy .hero-meta p,.hero-copy .hero-meta p:first-child{color:#f8fafc;font-size:18px}.hero-copy h1{margin-bottom:30px}.hero-foot{margin-top:19px}.program-graphic{float:none;width:100%;margin:0 0 32px}.track-route{width:160px;height:35px}.route-layer{margin:25px 0 50px}}
+@media(prefers-reduced-motion:reduce){#ridge-head .head-ring{animation:none}}
+
+.audience-strip{background:#101e2b;color:#f8fafc;padding:clamp(28px,2.2vw,42px) 0 clamp(32px,3vw,58px);overflow:hidden;pointer-events:auto}
+.audience-label{margin:0 clamp(28px,7.5vw,150px) clamp(17px,2.3vw,45px);font-size:clamp(12px,1.3vw,24px);letter-spacing:.06em;color:#d9e6ef}
+.audience-window{overflow:hidden;outline-offset:-3px}
+.audience-ticker{display:flex;width:max-content;transform:translateX(0);animation:audience-loop 38s linear infinite;will-change:transform}
+.audience-copy{display:flex;align-items:center;gap:clamp(24px,2.6vw,50px);padding-right:clamp(24px,2.6vw,50px);flex:none;font-size:clamp(42px,4vw,76px);letter-spacing:-.02em;white-space:nowrap;line-height:1.04}
+.audience-copy b{font-size:.46em;color:#ff7949;font-weight:400}
+.audience-window:hover .audience-ticker,.audience-window:focus-within .audience-ticker{animation-play-state:paused}
+@keyframes audience-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.audience-ticker{animation:none;will-change:auto}.audience-window{overflow-x:auto}.audience-copy[aria-hidden=true]{display:none}}
+
+.track-preview{display:block;position:relative;isolation:isolate;width:min(100%,520px);aspect-ratio:5/2;margin-top:22px;overflow:hidden}
+.track-preview .track-route{position:absolute;inset:0;width:85%;height:100%;margin:auto 0;opacity:1;transition:opacity .32s ease;z-index:1}
+.track-landscape{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transform:scale(1.035);transition:opacity .45s ease,transform .75s cubic-bezier(.2,.7,.2,1);z-index:2}
+.track-ascent,.track-base{stroke-dasharray:100;stroke-dashoffset:100;transition:none}
+.track-base{path-length:100;opacity:0;transition:opacity .2s ease}
+.track-tip{opacity:0;transition:opacity .18s ease}
+details.track-active .track-landscape{opacity:1;transform:scale(1)}
+details.track-active .track-preview .track-route{opacity:0}
+details.track-active .track-ascent{stroke-dashoffset:0;transition:stroke-dashoffset 1.15s cubic-bezier(.2,.7,.2,1) .25s}
+details.track-active .track-tip{opacity:1;transition-delay:1.35s}
+@media(max-width:720px){.track-preview{width:100%;margin-top:16px}.track-preview .track-route{width:65%}}
+@media(prefers-reduced-motion:reduce){.track-landscape,.track-ascent,.track-tip,.track-preview .track-route{transition:none!important}}
+
+/* One route, two surfaces. The panorama fades in behind the original vector. */
+.track-preview .track-route{inset:auto;left:6%;top:65%;width:85%;height:auto;margin:0;transform:translateY(-50%);opacity:1;z-index:3;pointer-events:none;overflow:visible}
+.track-preview .track-landscape{z-index:1;transform:none;transition:opacity .45s ease}
+details.track-active .track-landscape{opacity:1;transform:none}
+details.track-active .track-preview .track-route{opacity:0;visibility:hidden;filter:none;animation:none}
+.track-preview .track-route path{transition:none}
+@keyframes track-vector-draw{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@media(max-width:720px){.track-preview .track-route{width:85%}}
+@media(prefers-reduced-motion:reduce){details.track-active .track-preview .track-route{animation:none;clip-path:none}}
+
+/* True stroke animation: original geometry, individual vector lengths and end point. */
+.track-preview .track-route path{stroke-dasharray:none;stroke-dashoffset:0}
+
+
+
+@keyframes draw-track-stroke{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes draw-track-tip{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){details.track-active .track-preview .track-route path{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+
+/* Compact audience ribbon: fixed label + moving roles in the same row. */
+.audience-strip{display:flex;flex-direction:column;align-items:stretch;gap:12px;background:var(--snow);color:var(--ink);padding:20px 0 24px;margin:0;width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.audience-strip .audience-label{margin:0 clamp(28px,7.5vw,150px);font-size:clamp(11px,.8vw,15px);line-height:1.15;letter-spacing:.07em;color:#526778;font-weight:400}
+.audience-copy{font-size:clamp(26px,2.3vw,44px);gap:clamp(16px,1.65vw,32px);padding-right:clamp(16px,1.65vw,32px);color:var(--ink)}
+.audience-copy b{font-size:.46em}
+.audience-window{width:100%;min-width:0;mask-image:none}
+.audience-ticker{animation-duration:44s}
+.format-heading{display:grid;grid-template-columns:1fr .65fr;gap:50px;align-items:center;margin-bottom:clamp(55px,6vw,120px)}
+.layer-mark{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+.format-block .split p{font-size:clamp(20px,2.4vw,36px)}
+.pulse-tail,.pulse-head{pointer-events:none}
+@media(max-width:720px){.audience-strip{padding:16px 0 20px;gap:10px}.audience-copy{font-size:26px}.format-heading{grid-template-columns:1fr;gap:35px}.layer-mark{width:85%;max-width:360px;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.audience-window{mask-image:none}.pulse-tail,.pulse-head{display:none}}
+
+/* Clean terrain state: photo + one route, never the abstract diagram. */
+.track-preview .track-route{visibility:visible;transition:opacity .2s ease;z-index:1}
+.track-preview .track-landscape{z-index:2;pointer-events:none}
+details.track-active .track-preview .track-route{opacity:0!important;visibility:hidden!important;animation:none!important}
+.track-landscape .relief-route{stroke-dasharray:100 100;stroke-dashoffset:100;transition:none;stroke-width:4.2}
+details.track-active .track-landscape .relief-route{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.25,.55,.3,1) .18s}
+.track-landscape .pulse-tail{display:none!important}
+@media(prefers-reduced-motion:reduce){.track-landscape .relief-route{stroke-dasharray:none;stroke-dashoffset:0;transition:none!important}}
+
+/* A distinct full-width layer composition, independent of the route language. */
+.format-heading{display:block;margin-bottom:clamp(35px,4vw,70px)}
+.layer-band{width:100%;margin:clamp(36px,5vw,90px) 0;overflow:hidden}
+.layer-mark{display:block;width:100%;max-width:none;height:clamp(245px,27vw,490px);margin:0}
+.format-benefits{border-top:1px solid var(--line)}
+.format-benefits>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,120px);align-items:start;padding:clamp(24px,3vw,48px) 0;border-bottom:1px solid var(--line)}
+.format-benefits p:first-child{font-size:clamp(22px,2.1vw,38px);line-height:1.25}
+.format-benefits p:last-child{font-size:clamp(16px,1.35vw,25px);line-height:1.4;color:var(--sub)}
+@media(max-width:720px){.layer-band{margin:40px 0}.layer-mark{width:100%;max-width:none;height:clamp(165px,42vw,300px)}.format-benefits>div{grid-template-columns:1fr;gap:12px;padding:24px 0}}
+</style>
+</head>
+<body>
+<canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
+<header><a href="#top" class="brand">SNOW BASE<small>by SOUTH HUB</small></a><nav aria-label="Навигация"><a href="#program">Программа</a><a href="#idea">Манифест</a><a href="https://southhub.ru/snowbase/">Snow BASE ↗</a></nav></header>
+<main id="top">
+<section class="hero">
+<div class="hero-stage" id="mountain-hero">
+<svg class="mountain-art" viewBox="0 0 1920 1080" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+<defs><linearGradient id="ridge-gradient" gradientUnits="userSpaceOnUse" x1="987.2" y1="1080" x2="217.6" y2="803.2"><stop offset="0" stop-color="#448DD3"/><stop offset=".27" stop-color="#A9E0FF"/><stop offset=".58" stop-color="#F7EEE0"/><stop offset=".82" stop-color="#FF9A57"/><stop offset="1" stop-color="#FF632F"/></linearGradient></defs>
+<image href="assets/mountain-1.webp" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+<path id="ridge-track" d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="#142b44" stroke-opacity=".42" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="#91AFC9" stroke-opacity=".65" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="ridge-active" d="M987.2 1080.0 L944.0 1064.0 L912.0 1048.0 L881.6 1032.0 L848.0 1016.0 L816.0 1000.0 L785.6 988.8 L758.4 976.0 L731.2 964.8 L707.2 955.2 L681.6 952.0 L657.6 944.0 L630.4 934.4 L611.2 936.0 L587.2 931.2 L564.8 926.4 L537.6 923.2 L513.6 916.8 L499.2 915.2 L475.2 912.0 L451.2 905.6 L428.8 896.0 L409.6 889.6 L387.2 880.0 L368.0 870.4 L355.2 864.0 L345.6 854.4 L331.2 851.2 L315.2 841.6 L300.8 835.2 L284.8 832.0 L272.0 825.6 L252.8 820.8 L240.0 817.6 L227.2 808.0 L217.6 803.2" fill="none" stroke="url(#ridge-gradient)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="ridge-head" transform="translate(217.6 803.2)"><circle class="head-ring" r="20" stroke="#FF7949" stroke-width="2.5" fill="none"/><circle r="9" fill="#FF632F"/></g>
+</svg>
+<div class="hero-copy"><p class="kicker">11–14 МАРТА 2027 &nbsp; / &nbsp; АРХЫЗ</p><h1 data-thermal>Базовый лагерь<br>AI-индустрии</h1><div class="hero-meta"><p>Какой маршрут выбрать бизнесу?</p><p>Ключевое мероприятие для руководителей AI, ML и Data.</p></div></div></div>
+<div class="hero-foot"><span>Архыз, отель «Сосновый лес»</span><a href="#program">Смотреть программу ↓</a><a class="buy" href="https://southhub.ru/snowbase/">Участие ↗</a></div></section>
+<section class="audience-strip" aria-label="Для кого: CEO, CIO, CTO, CPO, CDO, CISO, Head of AI, Head of ML, Head of Analytics"><p class="audience-label">ДЛЯ КОГО</p><div class="audience-window" tabindex="0" aria-label="Роли участников"><div class="audience-ticker"><div class="audience-copy"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div><div class="audience-copy" aria-hidden="true"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div></div></div></section>
+<section class="manifesto" id="idea"><h2 data-thermal>AI меняет<br>бизнес.</h2><div class="split"><p>Трансформируются бизнес-процессы, команды и роли.</p><p>Но экономика внедрения и новые модели управления пока не ясны.</p></div>
+<svg class="route-layer" viewBox="0 0 1632 360" aria-hidden="true"><defs><linearGradient id="manifest-layers" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path d="M 5 320 C 300 320 380 280 590 168 S 1050 25 1620 53" stroke="url(#manifest-layers)" stroke-width="9" stroke-opacity="1"/><path d="M 5 320 C 260 350 470 365 720 263 S 1120 175 1520 132" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><path d="M 5 320 C 270 230 440 150 620 110 S 1030 76 1290 148" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><path d="M 5 320 C 340 333 650 329 920 305 S 1260 230 1590 220" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><circle cx="1620" cy="53" r="8" fill="#F36F43"/><circle cx="1520" cy="132" r="6" fill="#F36F43"/><circle cx="1290" cy="148" r="6" fill="#F36F43"/><circle cx="1590" cy="220" r="6" fill="#F36F43"/></svg>
+<div class="split"><h2 data-thermal>Готового<br>маршрута нет.</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div><p style="font-size:clamp(26px,3vw,54px);max-width:1100px;margin-top:90px;line-height:1.2">В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p style="font-size:20px;color:var(--sub);margin-top:28px">Люди определяют цели и отвечают за решения.</p></section>
+<section class="program" id="program"><p class="kicker">ДЕЛОВАЯ ПРОГРАММА</p><svg class="program-graphic" viewBox="0 0 560 260" aria-hidden="true"><defs><linearGradient id="program-graphic" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path d="M 12 235 C 120 222 190 85 310 95 S 475 82 548 20" stroke="url(#program-graphic)" stroke-width="8" stroke-opacity="1"/><path d="M 12 235 C 100 252 220 212 290 150 S 430 106 548 20" stroke="url(#program-graphic)" stroke-width="5.28" stroke-opacity="0.78"/><path d="M 12 235 C 165 260 290 245 375 177 S 470 117 548 20" stroke="url(#program-graphic)" stroke-width="5.28" stroke-opacity="0.78"/><path d="M 12 235 C 90 140 175 110 247 145 S 430 120 548 20" stroke="url(#program-graphic)" stroke-width="5.28" stroke-opacity="0.78"/><circle cx="548" cy="20" r="9" fill="#F36F43"/></svg><h2 data-thermal>Четыре взгляда<br>на AI.</h2><p class="intro">Стратегия, технологии, управление и исследования.</p>
+<details open><summary><span class="track">BOARD<small>Стратегия и экономика</small><span class="track-preview"><svg class="track-route" viewBox="0 0 470 78" aria-hidden="true"><defs><linearGradient id="track-0" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path pathLength="100" d="M10 66 C85 65 150 40 220 32 S390 20 450 8" stroke="url(#track-0)" stroke-width="5" stroke-opacity="1"/><path pathLength="100" d="M10 66 C125 70 245 70 330 48 S430 22 450 8" stroke="url(#track-0)" stroke-width="3.3000000000000003" stroke-opacity="0.78"/><circle cx="450" cy="8" r="5" fill="#F36F43"/></svg><svg class="track-landscape" viewBox="0 306 500 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/mountain-1.webp" x="0" y="0" width="900" height="506.0"/><defs><linearGradient id="relief-board" gradientUnits="userSpaceOnUse" x1="440" y1="501" x2="102" y2="379"><stop offset="0" stop-color="#528DCA"/><stop offset=".43" stop-color="#B6D9ED"/><stop offset=".75" stop-color="#F7AA78"/><stop offset="1" stop-color="#F36F43"/></linearGradient></defs><path class="relief-route relief-route-0" d="M440 501 L420 492 L395 484 L370 475 L345 467 L320 460 L292 449 L266 445 L245 440 L222 437 L205 434 L188 428 L172 422 L155 412 L140 405 L125 397 L112 388 L102 379" pathLength="100" stroke="url(#relief-board)" stroke-width="4.6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="question">Во что инвестировать и как измерить эффект?</span><span class="plus">+</span></summary><p>Экономика AI, P&L, EBITDA, инвестиции, критерии продолжения проектов и новые бизнес-модели.</p></details>
+<details><summary><span class="track">IT<small>Технологии и инфраструктура</small><span class="track-preview"><svg class="track-route" viewBox="0 0 470 78" aria-hidden="true"><defs><linearGradient id="track-1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path pathLength="100" d="M10 66 L94 66 L94 48 L178 48 L178 30 L270 30 L270 8 L450 8" stroke="url(#track-1)" stroke-width="5" stroke-opacity="1"/><path pathLength="100" d="M10 66 L150 66 L150 52 L340 52 L340 8 L450 8" stroke="url(#track-1)" stroke-width="3.3000000000000003" stroke-opacity="0.78"/><circle cx="450" cy="8" r="5" fill="#F36F43"/></svg><svg class="track-landscape" viewBox="245 306 500 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/mountain-2.webp" x="0" y="0" width="900" height="506.0"/><defs><linearGradient id="relief-it" gradientUnits="userSpaceOnUse" x1="566" y1="484" x2="468" y2="423"><stop offset="0" stop-color="#528DCA"/><stop offset=".43" stop-color="#B6D9ED"/><stop offset=".75" stop-color="#F7AA78"/><stop offset="1" stop-color="#F36F43"/></linearGradient></defs><path class="relief-route relief-route-0" d="M566 484 L550 479 L550 470 L533 470 L533 460 L515 460 L515 450 L500 450 L500 439 L484 439 L484 430 L475 430 L475 424 L468 423" pathLength="100" stroke="url(#relief-it)" stroke-width="4.6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="question">Как масштабировать AI в продакшене?</span><span class="plus">+</span></summary><p>Агенты в проде, AI-PDLC, архитектура, данные, инфраструктура и безопасность.</p></details>
+<details><summary><span class="track">MANAGEMENT<small>Люди и процессы</small><span class="track-preview"><svg class="track-route" viewBox="0 0 470 78" aria-hidden="true"><defs><linearGradient id="track-2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path pathLength="100" d="M10 66 C110 70 170 8 250 35 S360 73 450 8" stroke="url(#track-2)" stroke-width="5" stroke-opacity="1"/><path pathLength="100" d="M10 66 C130 14 190 70 270 40 S360 15 450 8" stroke="url(#track-2)" stroke-width="3.3000000000000003" stroke-opacity="0.78"/><circle cx="450" cy="8" r="5" fill="#F36F43"/></svg><svg class="track-landscape" viewBox="400 306 500 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/mountain-3.webp" x="0" y="0" width="900" height="506.0"/><defs><linearGradient id="relief-management" gradientUnits="userSpaceOnUse" x1="615" y1="457" x2="789" y2="409"><stop offset="0" stop-color="#528DCA"/><stop offset=".43" stop-color="#B6D9ED"/><stop offset=".75" stop-color="#F7AA78"/><stop offset="1" stop-color="#F36F43"/></linearGradient></defs><path class="relief-route relief-route-0" d="M615 457 L642 455 L663 439 L684 436 L704 438 L728 431 L751 425 L768 415 L789 409" pathLength="100" stroke="url(#relief-management)" stroke-width="4.6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="question">Как перестроить компанию и сохранить экспертизу?</span><span class="plus">+</span></summary><p>Оргдизайн, роли людей и агентов, найм, продуктивность и ответственность.</p></details>
+<details><summary><span class="track">R&D<small>Исследования и будущее</small><span class="track-preview"><svg class="track-route" viewBox="0 0 470 78" aria-hidden="true"><defs><linearGradient id="track-3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path pathLength="100" d="M10 66 C120 66 155 32 220 30 S320 57 450 8" stroke="url(#track-3)" stroke-width="5" stroke-opacity="1"/><path pathLength="100" d="M220 30 C295 8 325 9 390 9" stroke="url(#track-3)" stroke-width="3.3000000000000003" stroke-opacity="0.78"/><circle cx="450" cy="8" r="5" fill="#F36F43"/></svg><svg class="track-landscape" viewBox="400 306 500 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/mountain-4.webp" x="0" y="0" width="900" height="506.0"/><defs><linearGradient id="relief-rd" gradientUnits="userSpaceOnUse" x1="610" y1="497" x2="503" y2="415"><stop offset="0" stop-color="#528DCA"/><stop offset=".43" stop-color="#B6D9ED"/><stop offset=".75" stop-color="#F7AA78"/><stop offset="1" stop-color="#F36F43"/></linearGradient></defs><path class="relief-route relief-route-0" d="M610 497 L588 484 L575 475 L558 462 L546 452 L532 440 L521 432 L513 420 L503 415" pathLength="100" stroke="url(#relief-rd)" stroke-width="4.6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="question">Какие технологии изменят бизнес дальше?</span><span class="plus">+</span></summary><p>Physical AI, фундаментальные модели, личные агенты, исследования и горизонты 1/3/5 лет.</p></details></section>
+<section class="format-block"><div class="format-heading"><h2 data-thermal>Конфы<br>не будет.</h2></div><div class="split"><p>Руководители говорят с руководителями.</p><p>Закрытые разборы кейсов, дискуссии и обмен опытом между индустриями.</p></div><div class="layer-band"><svg class="layer-mark" viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true"><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 90)" fill="#17364B"/><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 60)" fill="#467BA0"/><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 30)" fill="#A9D0E4"/><path class="layer-plane" data-layer="" d="M 28 97 L 205 18 L 360 62 L 500 24 L 610 79 L 430 165 L 289 126 L 124 201 Z" transform="translate(0 0)" fill="#F5D7C4"/></svg></div><div class="format-benefits"><div><p>Сверить стратегию</p><p>Сравнить инвестиции, приоритеты и метрики.</p></div><div><p>Проверить гипотезы</p><p>Понять, как перейти от демо к бизнес-эффекту.</p></div><div><p>Найти профессиональные связи</p><p>Найти коллег для обмена опытом после встречи.</p></div></div></section><section class="dark"><p class="kicker">COMMUNITY</p><svg class="route-layer" viewBox="0 0 1200 320" aria-hidden="true"><defs><linearGradient id="converge" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#315F86"/><stop offset="25%" stop-color="#5F95B8"/><stop offset="50%" stop-color="#B6D9ED"/><stop offset="75%" stop-color="#F7AA78"/><stop offset="100%" stop-color="#F36F43"/></linearGradient></defs><path d="M 10 20 C 330 20 470 150 600 160 S 970 205 1190 300" stroke="url(#converge)" stroke-width="9" stroke-opacity="1"/><path d="M 10 300 C 260 300 460 180 600 160 S 900 60 1190 20" stroke="url(#converge)" stroke-width="5.94" stroke-opacity="0.78"/><path d="M 10 165 C 280 140 430 145 600 160 S 930 165 1190 155" stroke="url(#converge)" stroke-width="5.94" stroke-opacity="0.78"/><circle cx="600" cy="160" r="12" fill="#F36F43"/></svg><h2>Нетворминг.</h2><p>Обмен опытом и профессиональные связи между руководителями AI, ML и Data.</p><a href="https://southhub.ru/snowbase/">Официальный сайт Snow BASE ↗</a></section>
+</main>
+<script>
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;if(reduce||coarse)return;
+const canvas=document.querySelector('#trail'),ctx=canvas.getContext('2d'),cursor=document.querySelector('.cursor'),letters=[],points=[];let dpr=1,w=0,h=0,x=-1000,y=-1000,last=0,inside=false;
+document.querySelectorAll('[data-thermal]').forEach(el=>{const aria=el.innerText;el.setAttribute('aria-label',aria);const lines=aria.split('\n');el.replaceChildren();for(const line of lines){let l=document.createElement('span');l.className='thermal-line';l.setAttribute('aria-hidden','true');for(const word of line.split(/(\s+)/)){let wd=document.createElement('span');if(word.trim())wd.className='thermal-word';for(const ch of Array.from(word)){const s=document.createElement('span');s.className='thermal-letter';s.textContent=ch;wd.append(s);letters.push({el:s,heat:0});}l.append(wd);}el.append(l);}});
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;inside=true;x=e.clientX;y=e.clientY;cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.style.opacity='1';const now=performance.now();const previous=points[points.length-1];if(!previous||Math.hypot(previous.x-x,previous.y-y)>3||now-last>45){points.push({x,y,t:now});last=now;}},{passive:true});
+document.addEventListener('pointerleave',()=>{inside=false;cursor.style.opacity='0';x=y=-1000});addEventListener('scroll',()=>{points.length=0},{passive:true});
+const thermalStops=[[0,[243,118,69]],[450,[248,163,111]],[1050,[184,211,227]],[1600,[94,145,178]],[2300,[54,93,132]]];
+function thermalColor(age){age=Math.max(0,Math.min(2300,age));let i=1;while(i<thermalStops.length-1&&age>thermalStops[i][0])i++;const [a,ca]=thermalStops[i-1],[b,cb]=thermalStops[i],t=(age-a)/(b-a);return 'rgb('+ca.map((v,j)=>Math.round(v+(cb[j]-v)*t)).join(',')+')';}
+function traceOpacity(age){return age>2000?Math.max(0,(2300-age)/300):1;}
+function draw(now){ctx.clearRect(0,0,w,h);while(points.length&&now-points[0].t>2300)points.shift();ctx.lineWidth=2.7;ctx.lineCap='round';for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],age=now-b.t;if(Math.hypot(a.x-b.x,a.y-b.y)>130)continue;const distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<0.1)continue;const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);gradient.addColorStop(0,thermalColor(now-a.t));gradient.addColorStop(1,thermalColor(age));ctx.strokeStyle=gradient;ctx.globalAlpha=traceOpacity(age);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}ctx.globalAlpha=1;
+let over=false;for(const letter of letters){let r=letter.el.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;let dist=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(inside&&dist<72){letter.heat=now;over=true;}let age=letter.heat?now-letter.heat:Infinity;let next=age<230?'#d85b30':age<520?'#e98b5f':age<950?'#5e91b2':age<1500?'#365d84':'';if(letter.el.style.color!==next)letter.el.style.color=next;}cursor.classList.toggle('ring',over);requestAnimationFrame(draw)}requestAnimationFrame(draw);
+
+})();
+</script>
+
+<script>
+(()=>{const stage=document.getElementById('mountain-hero'),path=document.getElementById('ridge-active'),head=document.getElementById('ridge-head'),gradient=document.getElementById('ridge-gradient');if(!stage||!path||!head||!gradient)return;
+const len=path.getTotalLength(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const initial=matchMedia("(pointer:coarse)").matches?.74:.64;let target=initial,current=initial-.22,hover=false,lastFrame=0,frame=0;
+const clamp=n=>Math.max(0,Math.min(1,n));
+function paint(p){p=clamp(p);const point=path.getPointAtLength(p*len);path.style.strokeDasharray=len+' '+len;path.style.strokeDashoffset=len*(1-p);head.setAttribute('transform','translate('+point.x+' '+point.y+')');gradient.setAttribute('x2',point.x);gradient.setAttribute('y2',point.y);}
+function scrollTarget(){const r=stage.getBoundingClientRect();return clamp(initial+Math.max(0,-r.top+Math.min(92,stage.offsetTop))*(1-initial)/(Math.min(r.height,innerHeight)*.42));}
+function animate(t){frame=0;const dt=Math.min(40,t-(lastFrame||t-16));lastFrame=t;current+= (target-current)*(1-Math.exp(-dt/105));if(Math.abs(target-current)<.001)current=target;paint(current);if(Math.abs(target-current)>.001)frame=requestAnimationFrame(animate);}
+function run(){if(!frame)frame=requestAnimationFrame(animate)}
+if(reduce){paint(1);return;}paint(current);run();
+addEventListener('scroll',()=>{if(!hover){target=scrollTarget();run()}},{passive:true});
+addEventListener('resize',()=>{if(!hover){target=scrollTarget();run()}},{passive:true});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hover=true;const r=stage.getBoundingClientRect();target=clamp((1-(e.clientX-r.left)/r.width)*1.25);run();},{passive:true});
+stage.addEventListener('pointerleave',()=>{hover=false;target=scrollTarget();run()});
+})();
+</script>
+
+<script>
+(()=>{const rows=Array.from(document.querySelectorAll('.program details')).filter(el=>el.querySelector('.track-preview'));const touch=matchMedia('(hover: none), (pointer: coarse)');let active=null,raf=0;function select(row){if(active===row)return;if(active)active.classList.remove('track-active');active=row;if(row)row.classList.add('track-active')}
+function scrollCheck(){raf=0;if(!touch.matches&&innerWidth>720)return;const anchor=innerHeight*.47;let picked=null,best=Infinity;for(const row of rows){const r=row.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const distance=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;if(distance<best){best=distance;picked=row}}select(picked)}
+function schedule(){if(!raf)raf=requestAnimationFrame(scrollCheck)}
+rows.forEach(row=>{row.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&!touch.matches&&innerWidth>720)select(row)});row.addEventListener('pointerleave',()=>{if(!touch.matches&&innerWidth>720&&active===row)select(null)});row.addEventListener('focusin',()=>{if(!touch.matches&&innerWidth>720)select(row)});row.addEventListener('focusout',e=>{if(!row.contains(e.relatedTarget)&&!row.matches(':hover')&&active===row&&!touch.matches)select(null)})});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
+})();
+</script>
+
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const ns='http://www.w3.org/2000/svg',groups=[],visible=new Set();let serial=0,raf=0;const epoch=performance.now();
+function make(name,attrs={}){const el=document.createElementNS(ns,name);for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);return el}
+const selectors='.route-layer, .program-graphic, .track-route, .track-landscape';
+document.querySelectorAll(selectors).forEach(svg=>{
+ const isPhoto=svg.classList.contains('track-landscape'),isAbstract=svg.classList.contains('track-route'),community=!!svg.querySelector('#converge');
+ const paths=Array.from(svg.querySelectorAll(isPhoto?'path.relief-route':'path[stroke^="url("]')).filter(p=>!p.hasAttribute('data-layer'));if(!paths.length)return;
+ let defs=svg.querySelector('defs');if(!defs){defs=make('defs');svg.prepend(defs)}
+ const entries=[];
+ paths.forEach((path,index)=>{const len=path.getTotalLength();if(!len)return;
+  const id='pulse-gradient-'+serial++,gradient=make('linearGradient',{id,gradientUnits:'userSpaceOnUse'});for(const [offset,color,opacity] of [[0,'#487FA8',0],[.40,'#A9D6EC',.45],[.72,'#FFB88B',.9],[1,'#FF723F',1]])gradient.append(make('stop',{offset, 'stop-color':color,'stop-opacity':opacity}));defs.append(gradient);
+  const stroke=parseFloat(path.getAttribute('stroke-width'))||5,tail=make('path',{class:'pulse-tail',fill:'none',stroke:'url(#'+id+')','stroke-width':stroke*1.35,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0});const head=make('circle',{class:'pulse-head',r:Math.max(2,stroke*.64),fill:'#FF783F',opacity:0});svg.append(tail,head);
+  let split=.5;if(community){let best=Infinity;for(let k=0;k<=100;k++){const pt=path.getPointAtLength(len*k/100),d=Math.hypot(pt.x-600,pt.y-160);if(d<best){best=d;split=k/100}}}
+  entries.push({path,len,gradient,tail,head,index,split})
+ });
+ if(entries.length){const center=community?Array.from(svg.querySelectorAll('circle')).find(el=>el.getAttribute('cx')==='600'&&el.getAttribute('cy')==='160'):null;groups.push({svg,entries,community,isPhoto,isAbstract,center,row:svg.closest('details'),opened:0});}
+});
+let observer=new IntersectionObserver(items=>{for(const t of items){const g=groups.find(q=>q.svg===t.target);if(!g)continue;if(t.isIntersecting)visible.add(g);else visible.delete(g)}if(visible.size&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)},{rootMargin:'0px',threshold:.04});groups.forEach(g=>observer.observe(g.svg));
+function render(g,t){const active=g.row?.classList.contains('track-active');if(g.isPhoto&&!active||g.isAbstract&&active){g.opened=0;for(const e of g.entries){e.tail.setAttribute('opacity',0);e.head.setAttribute('opacity',0)}return}if(!g.opened)g.opened=t;if(g.isPhoto&&t-g.opened<1700)return;
+ const elapsed=(t-(g.isPhoto?g.opened+1700:epoch))/1000,cycle=g.community?7.2:g.isPhoto?5.8:6.7;const q0=(elapsed%cycle)/cycle;
+ if(g.center)g.center.setAttribute('r',12+5*Math.exp(-Math.pow((q0-.5)*18,2)));
+ for(const e of g.entries){const q=g.community?q0:((elapsed+e.index*.58)%cycle)/cycle;const progress=g.community?(q<.5?e.split*q*2:e.split+(1-e.split)*(q-.5)*2):q;const l=e.len*progress,from=Math.max(0,l-e.len*.14),start=e.path.getPointAtLength(from),end=e.path.getPointAtLength(l);let d='M'+start.x+' '+start.y;for(let j=1;j<=9;j++){const v=e.path.getPointAtLength(from+(l-from)*j/9);d+=' L'+v.x+' '+v.y}const alpha=Math.min(1,q*14,(1-q)*13)*.94;
+ e.gradient.setAttribute('x1',start.x);e.gradient.setAttribute('y1',start.y);e.gradient.setAttribute('x2',end.x+.001);e.gradient.setAttribute('y2',end.y+.001);e.tail.setAttribute('d',d);e.tail.setAttribute('opacity',alpha);e.head.setAttribute('cx',end.x);e.head.setAttribute('cy',end.y);e.head.setAttribute('opacity',alpha);
+ }}
+function draw(t){raf=0;if(document.hidden)return;for(const g of visible)render(g,t);if(visible.size)raf=requestAnimationFrame(draw)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible.size&&!raf)raf=requestAnimationFrame(draw)});
+})();
+</script>
+</body></html>
