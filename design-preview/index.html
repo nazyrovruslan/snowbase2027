@@ -612,6 +612,21 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 #tickets .ticket-caption :is(h3,h4){margin:0;color:inherit;font-size:5.35cqw;line-height:1.15;letter-spacing:-.03em;white-space:nowrap}
 #tickets .ticket-caption .ticket-price{margin:0;color:inherit;font-size:7.45cqw;line-height:1.05;letter-spacing:-.04em}
 #tickets .ticket-caption h4{font-size:5.05cqw}
+</style><style>
+#idea{background:var(--snow);padding-block:clamp(72px,8vw,150px);overflow:clip;pointer-events:auto}
+.idea-row,.idea-end{display:grid;grid-template-columns:55% 40%;justify-content:space-between;align-items:center}
+#idea h2{color:var(--ink);font-size:clamp(42px,6.35vw,126px);letter-spacing:-.06em;line-height:.99;margin:0;font-weight:400}
+#idea p{font-size:clamp(18px,1.77vw,34px);line-height:1.35;letter-spacing:-.022em;margin:0;text-wrap:pretty}
+#idea p span,#idea .idea-end p:last-child{color:var(--sub)}
+.idea-terrain{display:block;width:calc(100% + 2 * var(--gutter));max-width:none;margin:2.6vw calc(-1 * var(--gutter)) 3vw;height:30vw;pointer-events:none}
+.idea-end{margin-top:clamp(38px,5vw,94px);padding-top:clamp(22px,2.4vw,48px);border-top:1px solid var(--line);align-items:start}
+#idea .idea-end p{font-size:clamp(16px,1.28vw,23px);line-height:1.48}
+@media(max-width:760px){
+ .idea-row,.idea-end{grid-template-columns:1fr;gap:22px}
+ #idea h2{font-size:10.8vw}
+ .idea-terrain{height:48vw;margin-block:7vw}
+ .idea-end{gap:12px}
+}
 </style></head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
@@ -629,9 +644,25 @@ a.buy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 <div class="hero-copy"><p class="kicker">11–14 МАРТА 2027 &nbsp; / &nbsp; АРХЫЗ</p><h1 data-thermal>Базовый лагерь<br>AI-индустрии</h1><div class="hero-meta"><p>Какой маршрут выбрать бизнесу?</p><p>Кэмп для C-level в AI, ML и Data.</p></div></div><div class="camp-clip"><a class="reel-start" href="assets/showreel.mp4" aria-haspopup="dialog" aria-label="Смотреть шоурил Snow BASE 2026"><video muted autoplay loop playsinline poster="assets/archive/14.webp" src="assets/reel-preview.mp4" aria-hidden="true"></video><i aria-hidden="true"></i></a><a href="https://southhub.ru/postreleases/snowbase-2026/" target="_blank" rel="noopener">Как прошёл<br>Snow BASE 2026 ↗</a></div></div>
 <div class="hero-foot"><span>Архыз, отель «Сосновый лес»</span><a href="#program">Смотреть программу ↓</a><a class="buy" href="#tickets">Участие ↗</a></div></section>
 <section class="audience-strip" aria-label="Для кого: CEO, CIO, CTO, CPO, CDO, CISO, Head of AI, Head of ML, Head of Analytics"><p class="audience-label">ДЛЯ КОГО</p><div class="audience-window" tabindex="0" aria-label="Роли участников"><div class="audience-ticker"><div class="audience-copy"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div><div class="audience-copy" aria-hidden="true"><span>CEO</span><b aria-hidden="true">•</b><span>CIO</span><b aria-hidden="true">•</b><span>CTO</span><b aria-hidden="true">•</b><span>CPO</span><b aria-hidden="true">•</b><span>CDO</span><b aria-hidden="true">•</b><span>CISO</span><b aria-hidden="true">•</b><span>Head of AI</span><b aria-hidden="true">•</b><span>Head of ML</span><b aria-hidden="true">•</b><span>Head of Analytics</span><b aria-hidden="true">•</b></div></div></div></section>
-<section class="manifesto" id="idea"><h2 data-thermal>AI меняет<br>бизнес</h2><div class="split"><p>Трансформируются бизнес-процессы, команды и роли.</p><p>Но экономика внедрения и новые модели управления пока не ясны.</p></div>
-<svg class="route-layer" viewBox="0 0 1632 360" aria-hidden="true"><defs><linearGradient id="manifest-layers" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#466C82"/><stop offset="25%" stop-color="#779DAF"/><stop offset="50%" stop-color="#C4D8DF"/><stop offset="75%" stop-color="#D9A994"/><stop offset="100%" stop-color="#DF7656"/></linearGradient></defs><path fill="none" d="M 5 320 C 300 320 380 280 590 168 S 1050 25 1620 53" stroke="url(#manifest-layers)" stroke-width="9" stroke-opacity="1"/><path fill="none" d="M 5 320 C 260 350 470 365 720 263 S 1120 175 1520 132" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><path fill="none" d="M 5 320 C 270 230 440 150 620 110 S 1030 76 1290 148" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><path fill="none" d="M 5 320 C 340 333 650 329 920 305 S 1260 230 1590 220" stroke="url(#manifest-layers)" stroke-width="5.94" stroke-opacity="0.78"/><circle cx="1620" cy="53" r="8" fill="#DF7656"/><circle cx="1520" cy="132" r="6" fill="#DF7656"/><circle cx="1290" cy="148" r="6" fill="#DF7656"/><circle cx="1590" cy="220" r="6" fill="#DF7656"/></svg>
-<div class="split"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div><p style="font-size:clamp(26px,3vw,54px);max-width:1100px;margin-top:90px;line-height:1.2">В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p style="font-size:20px;color:var(--sub);margin-top:28px">Люди определяют цели и отвечают за решения.</p></section>
+<section class="manifesto" id="idea">
+<div class="idea-row"><h2 data-thermal>AI меняет<br>бизнес</h2><p>Трансформируются бизнес-процессы, команды и роли. <span>Но экономика внедрения и новые модели управления пока не ясны.</span></p></div>
+<svg class="idea-terrain" viewBox="0 0 1600 478" aria-hidden="true" preserveAspectRatio="none">
+<defs>
+<linearGradient id="idea-fog" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="idea-fade"><rect width="1600" height="478" fill="url(#idea-fog)"/></mask>
+<linearGradient id="idea-tint" x2="0" y2="1"><stop stop-color="#b5cdd7"/><stop offset="1" stop-color="#f7f8f6"/></linearGradient>
+</defs>
+<g mask="url(#idea-fade)" fill="none" stroke="#416881" stroke-width="1">
+<g class="idea-far" opacity=".36"></g>
+<path d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202 L1620 490H-20Z" fill="url(#idea-tint)" stroke="none"/>
+<g class="idea-near"></g>
+<path d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202" stroke="#416881" stroke-dasharray="3 7" stroke-width="1.6"/>
+<path class="idea-line" d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202" stroke="var(--hot)" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+<g class="idea-pin" stroke="var(--hot)"><circle r="16" stroke-opacity=".55"/><circle r="7" fill="var(--hot)"/></g>
+</g></svg>
+<div class="idea-row"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div>
+<div class="idea-end"><p>В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p>Люди определяют цели и отвечают за решения.</p></div>
+</section>
 <section class="program" id="program"><div class="program-story"><div class="story-stage" aria-hidden="true"><div class="story-stage-inner"><svg class="story-landscape" viewBox="0 0 1000 535" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="story-fade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="story-mask-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".79" stop-color="#fff"/><stop offset=".98" stop-color="#000"/></linearGradient><mask id="story-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="535"><rect width="1000" height="535" fill="url(#story-mask-gradient)"/></mask><linearGradient id="story-route-gradient" gradientUnits="userSpaceOnUse" x1="80" y1="267" x2="700" y2="62"><stop offset="0" stop-color="#587F9C"/><stop offset=".40" stop-color="#9BBFCB"/><stop offset=".65" stop-color="#D9B3A2"/><stop offset=".86" stop-color="#E77D57"/><stop offset="1" stop-color="#D95C3D"/></linearGradient></defs>
 <g mask="url(#story-mask)" class="story-glass">
 <g data-story-pane="0" transform="translate(200 66) scale(.8 1.18)"><image width="1000" height="330" href="assets/optical-glass.webp" opacity=".77"/></g>
@@ -1021,5 +1052,36 @@ document.querySelectorAll('#committee .portrait').forEach(box=>{
  }
  motion.addEventListener('change',setup);addEventListener('resize',setup);
  addEventListener('scroll',schedule,{passive:true});setup();
+})();
+</script><script>
+(()=>{
+ const art=document.querySelector('.idea-terrain'),line=art.querySelector('.idea-line'),pin=art.querySelector('.idea-pin');
+ const length=line.getTotalLength(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const front=line.getAttribute('d');
+ const back='M-20 235 C136 252 252 42 423 137 S576 221 735 146 S870 49 1021 180 S1142 254 1284 167 S1460 26 1620 151';
+ const bottom='M-20 465 C146 408 312 417 480 451 S739 413 809 379 S990 277 1162 343 S1350 460 1432 433 S1550 410 1620 380';
+ function relief(target,from,to,n){
+  const coords=to.match(/-?\d+/g).map(Number);
+  let lines='';
+  for(let i=0;i<n;i++){
+   let k=0,t=i/n;
+   const d=from.replace(/-?\d+/g,x=>(Number(x)*(1-t)+coords[k++]*t).toFixed(2));
+   lines+='<path d="'+d+'" opacity="'+(.74-.51*t)+'"/>';
+  }
+  art.querySelector(target).innerHTML=lines;
+ }
+ relief('.idea-far',back,front,26);
+ relief('.idea-near',front,bottom,47);
+ let frame=0;
+ function draw(){
+  frame=0;
+  const r=art.getBoundingClientRect();
+  const t=reduce.matches?1:Math.max(0,Math.min(1,(innerHeight-r.top)/(.74*innerHeight+r.height*.22)));
+  const p=.11+t*.81,pt=line.getPointAtLength(length*p);
+  line.style.strokeDashoffset=1-p;
+  pin.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+ }
+ function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
+ addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);reduce.addEventListener('change',refresh);draw()
 })();
 </script></body></html>
