@@ -814,7 +814,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;inside=true;x=e.clientX;y=e.clientY;cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.style.opacity='1';const now=performance.now();const previous=points[points.length-1];if(!previous||Math.hypot(previous.x-x,previous.y-y)>3||now-last>45){points.push({x,y,t:now});last=now;}},{passive:true});
 document.addEventListener('pointerleave',()=>{inside=false;cursor.style.opacity='0';x=y=-1000});addEventListener('scroll',()=>{points.length=0},{passive:true});
 const thermalLines=document.querySelectorAll('[data-thermal] .thermal-line');
-const thermalStops=[[0,[237,74,8]],[450,[255,159,18]],[930,[255,208,139]],[1250,[40,178,237]],[1750,[0,100,191]],[2300,[12,30,77]]];
+const thermalStops=[[0,[237,74,8]],[450,[255,164,92]],[930,[250,208,169]],[1250,[141,179,232]],[1750,[15,63,170]],[2300,[9,14,81]]];
 function thermalColor(age){age=Math.max(0,Math.min(2300,age));let i=1;while(i<thermalStops.length-1&&age>thermalStops[i][0])i++;const [a,ca]=thermalStops[i-1],[b,cb]=thermalStops[i],t=(age-a)/(b-a);return 'rgb('+ca.map((v,j)=>Math.round(v+(cb[j]-v)*t)).join(',')+')';}
 function traceOpacity(age){return age>2000?Math.max(0,(2300-age)/300):1;}
 function draw(now){ctx.clearRect(0,0,w,h);while(points.length&&now-points[0].t>2300)points.shift();ctx.lineWidth=2.7;ctx.lineCap='round';for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],age=now-b.t;if(Math.hypot(a.x-b.x,a.y-b.y)>130)continue;const distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<0.1)continue;const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);gradient.addColorStop(0,thermalColor(now-a.t));gradient.addColorStop(1,thermalColor(age));ctx.strokeStyle=gradient;ctx.globalAlpha=traceOpacity(age);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}ctx.globalAlpha=1;
@@ -997,7 +997,7 @@ function drawTrail(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  ctx.lineCap='round';ctx.lineJoin='round';
  ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.62)';ctx.stroke(path);
- ctx.lineWidth=3.2;ctx.strokeStyle='#08569f';ctx.stroke(path);
+ ctx.lineWidth=3.2;ctx.strokeStyle='#103fa9';ctx.stroke(path);
  const p=reduced.matches?1:Math.min(1,phase*1.14);
  const u=p*(samples.length-1),k=Math.min(samples.length-2,Math.floor(u)),f=u-k;
  const [x,y]=[0,1].map(axis=>{
@@ -1006,7 +1006,7 @@ function drawTrail(){
  });
  const tail=Math.max(50,scale*295);
  const glow=ctx.createRadialGradient(x,y,0,x,y,tail);
- glow.addColorStop(0,'#ed4a08');glow.addColorStop(.24,'#ff9414');glow.addColorStop(.56,'#ffc267');glow.addColorStop(.78,'#24b4f4');glow.addColorStop(1,'#08569f');
+ glow.addColorStop(0,'#ed4a08');glow.addColorStop(.24,'#ff9957');glow.addColorStop(.56,'#facfa8');glow.addColorStop(.78,'#8db3e8');glow.addColorStop(1,'#08569f');
  ctx.save();
  ctx.globalAlpha=reduced.matches?1:Math.min(1,phase*22,(1-phase)*9);
  const trail=new Path2D();
@@ -1289,15 +1289,15 @@ document.querySelectorAll('#committee .portrait').forEach((box,i)=>{
   if(prev===progress)return;
   prev=progress;
   ctx.setTransform(d,0,0,d,w*d/2,h*d/2);ctx.clearRect(-w,-h,2*w,2*h);
-  const palette=[[237,74,8],[255,159,18],[255,205,127],[40,178,237],[0,100,191],[12,39,93]];
+  const palette=[[255,104,75],[255,164,92],[250,208,169],[141,179,232],[15,63,170],[9,14,81]];
   const reach=Math.hypot(w,h)*.58,turns=6.25,angle=turns*2*Math.PI;
-  const end=Math.sqrt(progress)*angle,step=Math.PI/55;
+  const end=Math.pow(progress,.73)*angle,step=Math.PI/55;
   ctx.lineCap='round';ctx.lineJoin='round';
   let x=0,y=0;
   for(let i=0;i<end;i+=step){
    const t=Math.min(end,i+step),u=t/angle,radius=reach*u;
    const nx=radius*Math.cos(t),ny=radius*Math.sin(t);
-   const cold=Math.min(1,(progress-u*u)*2.65);
+   const cold=Math.pow(Math.max(0,progress-Math.pow(u,1/.73)),.76);
    const k=Math.min(4,Math.floor(cold*5)),blend=cold*5-k;
    ctx.strokeStyle='rgb('+palette[k].map((v,j)=>Math.round(v+(palette[k+1][j]-v)*blend)).join(',')+')';
    ctx.lineWidth=2+reach/turns*.72*u*u;
