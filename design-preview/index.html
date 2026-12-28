@@ -768,6 +768,10 @@ header{flex-wrap:wrap;row-gap:14px}
 .hero-foot .buy{padding:14px 18px}
 #committee h2 .thermal-line{white-space:normal}
 }
+</style><style>
+.idea-terrain .peak{transition:color .18s linear}
+@media(max-width:760px){.idea-terrain{height:45vw}.peak text{font-size:30px;stroke-width:10px}.peak path{stroke-width:3}.iso-field{stroke-width:3}.iso-base path[stroke]{stroke-width:1.75}.idea-line{stroke-width:7}.iso-heat{stroke-width:3}}
+@media(max-width:520px){.peak text{display:none}.iso-field path:nth-child(even){display:none}.iso-field{stroke-width:4}}
 </style></head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
@@ -799,16 +803,18 @@ header{flex-wrap:wrap;row-gap:14px}
 </linearGradient>
 <linearGradient id="idea-fog" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="idea-fade"><rect width="1600" height="478" fill="url(#idea-fog)"/></mask>
-<linearGradient id="idea-tint" x2="0" y2="1"><stop stop-color="#d7d7d7"/><stop offset="1" stop-color="#fff"/></linearGradient>
-</defs>
-<g mask="url(#idea-fade)" fill="none" stroke="#696969" stroke-width="1">
-<g class="idea-far" opacity=".36"></g>
-<path d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202 L1620 490H-20Z" fill="url(#idea-tint)" stroke="none"/>
-<g class="idea-near"></g>
-<path d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202" stroke="#696969" stroke-dasharray="3 7" stroke-width="1.6"/>
-<path class="idea-line" d="M-20 341 C140 332 185 214 330 226 S520 344 709 236 S851 177 981 117 S1100 25 1195 99 S1415 272 1620 202" stroke="url(#idea-cooling)" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
-<g class="idea-pin" stroke="var(--hot)"><circle r="16" stroke-opacity=".55"/><circle r="7" fill="var(--hot)"/></g>
-</g></svg>
+<linearGradient id="iso-band" gradientUnits="userSpaceOnUse" x1="0" x2="500" y1="0" y2="0">
+<stop stop-color="#031273" stop-opacity="0"/><stop offset=".42" stop-color="#0504aa"/><stop offset=".68" stop-color="#4f6bff"/><stop offset=".8" stop-color="#d7f2fa"/><stop offset=".9" stop-color="#f59e0b"/><stop offset=".97" stop-color="#ff4800"/><stop offset="1" stop-color="#ff4800" stop-opacity="0"/>
+</linearGradient></defs>
+<g mask="url(#idea-fade)">
+<g class="iso-base"></g><g class="iso-heat" fill="none" stroke="url(#iso-band)" stroke-width="1.85"></g>
+<g class="iso-field" stroke="#111" stroke-width="2.2" fill="none"></g>
+</g>
+<g class="iso-locks"></g>
+<g fill="none">
+<path class="iso-path" stroke="#333" stroke-width="2" stroke-dasharray="4 7"/>
+<path class="idea-line iso-path" stroke="url(#idea-cooling)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
+<g class="idea-pin" stroke="var(--hot)"><circle r="17" stroke-opacity=".75" stroke-width="2"/><circle r="9" fill="var(--hot)"/></g></g></svg>
 <div class="idea-row"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div>
 <div class="idea-end"><p>В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p>Люди определяют цели и отвечают за решения.</p></div>
 </section>
@@ -1337,29 +1343,63 @@ document.querySelectorAll('#committee .portrait').forEach(box=>{
 </script><script>
 (()=>{
  const art=document.querySelector('.idea-terrain'),line=art.querySelector('.idea-line'),pin=art.querySelector('.idea-pin');
+ function buildRelief(){
+ const {exp,sin,cos,abs,hypot,max,min,round}=Math;
+ const g=(v,w)=>exp(-v*v/(w*w));
+ const peaks=[[278,110,178],[625,87,158],[1028,212,214],[1390,112,175]];
+ function height(x,d){
+  const u=x-36*sin(d/96)-d*.2;
+  const h=peaks.reduce((z,[c,a,w])=>z+a*g(u-c,w),0);
+  return (h+18*sin(u/48)+9*sin(u/21)+4*sin(u/10)+6*cos((u+d)/16))*g(d,182)+65*g(x-770,430)*g(d+100,104)+24*sin(x/84+d/65)*g(d-120,160)
+ }
+ const y=(x,d)=>321+d*.57735-height(x,d);
+ const pt=(x,d)=>round(x)+','+y(x,d).toFixed(1);
+ const ridge=Array.from({length:201},(_,i)=>pt(i*8,0)).join(' ');
+ let heat='',mesh='',arrows='',labels='';
+ for(let i=-14;i<20;i++){
+  const d=i*12;
+  let row='',grid='';
+  for(let x=-12;x<=1612;x+=12){
+   row+=pt(x,d)+' ';
+   if((x/12+i)%2===0)grid+='M'+pt(x-12,d+12)+'L'+pt(x,d)+' '+pt(x+12,d+12)
+  }
+  if(i>=0&&i<6)heat+='<path d="'+grid+'" opacity="'+(1-i/6).toFixed(2)+'"/>';
+  mesh+='<path d="M'+row+'V580H-12Z" fill="white"/><path d="'+grid+'" fill="none" stroke="#151515" stroke-opacity="'+(i<0?.21:.65-i*.022).toFixed(2)+'" stroke-width="1.1"/>'
+ }
+ for(let d=60;d<=180;d+=60)for(let x=45;x<1580;x+=84){
+  const dx=(height(x+8,d)-height(x-8,d))/16,dd=(height(x,d+8)-height(x,d-8))/16;
+  const angle=Math.atan2(.57735*dd-dx*dx-dd*dd,dx)*180/Math.PI;
+  if(hypot(dx,dd)<.24)continue;
+  arrows+='<path transform="translate('+pt(x,d)+') rotate('+round(angle)+')" d="M-9 0H9M3 -5L9 0 3 5"/>'
+ }
+ const spots=[];
+ for(let [c] of peaks){
+  let x=c;
+  for(let u=c-78;u<c+79;u++)if(y(u,0)<y(x,0))x=u;
+  spots.push([x,round(y(x,0))])
+ }
+ for(let [i,[x,b]] of spots.entries()){
+  labels+='<g class="peak" transform="translate('+x+' '+b+')"><path d="M-30 -8v-15h15M15 -23h15v15M30 8v15h-15M-15 23h-15v-15" stroke-width="1.6" fill="none" stroke="currentColor"/><text x="-30" y="-35" paint-order="stroke" stroke="white" stroke-width="6" fill="currentColor" font-family="monospace" font-size="17">P0'+(i+1)+' ['+x+', '+b+']</text></g>'
+ }
+ return {heat,mesh,arrows,labels,ridge,spots}
+}
+ const {mesh,heat,ridge,arrows,labels,spots}=buildRelief();
+ art.querySelector('.iso-base').innerHTML=mesh;
+ art.querySelector('.iso-heat').innerHTML=heat;
+ art.querySelector('.iso-field').innerHTML=arrows;
+ art.querySelector('.iso-locks').innerHTML=labels;
+ art.querySelectorAll('.iso-path').forEach(el=>el.setAttribute('d','M'+ridge));
+ const targets=art.querySelectorAll('.peak'),band=art.querySelector('#iso-band');
  const length=line.getTotalLength(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const cooling=art.querySelector('#idea-cooling');
- const front=line.getAttribute('d');
- const back='M-20 235 C136 252 252 42 423 137 S576 221 735 146 S870 49 1021 180 S1142 254 1284 167 S1460 26 1620 151';
- const bottom='M-20 465 C146 408 312 417 480 451 S739 413 809 379 S990 277 1162 343 S1350 460 1432 433 S1550 410 1620 380';
- function relief(target,from,to,n){
-  const coords=to.match(/-?\d+/g).map(Number);
-  let lines='';
-  for(let i=0;i<n;i++){
-   let k=0,t=i/n;
-   const d=from.replace(/-?\d+/g,x=>(Number(x)*(1-t)+coords[k++]*t).toFixed(2));
-   lines+='<path d="'+d+'" opacity="'+(.74-.51*t)+'"/>';
-  }
-  art.querySelector(target).innerHTML=lines;
- }
- relief('.idea-far',back,front,26);
- relief('.idea-near',front,bottom,47);
  let frame=0;
  function draw(){
   frame=0;
   const r=art.getBoundingClientRect();
   const t=reduce.matches?1:Math.max(0,Math.min(1,(innerHeight-r.top)/(.74*innerHeight+r.height*.22)));
-  const p=.11+t*.81,pt=line.getPointAtLength(length*p);
+  const p=.08+t*.87,pt=line.getPointAtLength(length*p);
+  band.setAttribute('x1',pt.x-500);band.setAttribute('x2',pt.x+12);
+  targets.forEach((el,i)=>el.style.color=pt.x<spots[i][0]-30?'#555':Math.abs(pt.x-spots[i][0])<65?'#ff4800':'#031273');
   cooling.setAttribute('x1',pt.x-605);
   cooling.setAttribute('x2',pt.x);
   line.style.strokeDashoffset=1-p;
