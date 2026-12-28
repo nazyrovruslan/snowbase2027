@@ -484,9 +484,40 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible.s
 })();
 </script>
 <script>
-(()=>{let block=document.querySelector('.site-brand-footer .u-block');if(!block||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-let nodes=[...block.querySelectorAll('.u')],point=null,raf=0;function draw(){raf=0;for(let u of nodes){let r=u.getBoundingClientRect();if(!r.width)continue;let dx=point?point.x-(r.left+r.width/2):0,dy=point?point.y-(r.top+r.height/2):0;let dist=Math.hypot(dx,dy),weight=point?Math.max(0,1-dist/180):0;u.style.transform='translate('+dx*weight*.16+'px,'+dy*weight*.16+'px) rotate('+((dx/(dist||1))*weight*20)+'deg)';u.style.transition=point?'transform .12s ease-out':'transform .45s ease-out';}}
-block.addEventListener('pointermove',e=>{point={x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(draw)},{passive:true});block.addEventListener('pointerleave',()=>{point=null;if(!raf)raf=requestAnimationFrame(draw)});
+(()=>{
+  // SOUTH HUB signature: stationary letters expand in a Gaussian field.
+  const MAX=2.2, SIGMA=.9, FAR=1, EASE=.14;
+  const block=document.getElementById('uBlock');
+  if(!block||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let items=[],sigma=150,mx=0,my=0,active=false,raf=0;
+  function measure(){
+    const prev=new Map(items.map(it=>[it.el,it.s]));
+    items=[...block.querySelectorAll('.u')].filter(el=>el.offsetParent!==null).map(el=>{
+      const r=el.getBoundingClientRect();
+      return {el,x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,s:prev.get(el)||1};
+    });
+    sigma=Math.sqrt(block.offsetWidth*block.offsetHeight/Math.max(1,items.length))*SIGMA;
+  }
+  function tick(){
+    let moving=false;
+    for(const it of items){
+      const d2=(it.x-mx)**2+(it.y-my)**2;
+      const target=active?FAR+(MAX-FAR)*Math.exp(-d2/(sigma*sigma)):FAR;
+      it.s+=(target-it.s)*EASE;
+      if(Math.abs(target-it.s)>.001)moving=true;else it.s=target;
+      it.el.style.transform='scale('+it.s.toFixed(3)+')';
+    }
+    raf=moving||active?requestAnimationFrame(tick):0;
+  }
+  const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  block.addEventListener('pointerenter',e=>{measure();active=true;mx=e.pageX;my=e.pageY;run()},{passive:true});
+  block.addEventListener('pointermove',e=>{mx=e.pageX;my=e.pageY;active=true;run()},{passive:true});
+  const reset=()=>{active=false;run()};
+  block.addEventListener('pointerleave',reset);
+  block.addEventListener('pointercancel',reset);
+  block.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')reset()});
+  addEventListener('resize',()=>{measure();run()},{passive:true});
+  measure();
 })();
 </script>
 </body></html>
