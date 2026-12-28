@@ -481,7 +481,7 @@ h2{font-size:clamp(42px,5.75vw,94px)}
 #committee{--gap:clamp(10px,.9vw,20px);background:var(--snow);padding:clamp(72px,8vw,150px) 0;isolation:isolate;width:100%;max-width:none;margin:0}
 #committee h2{display:block;text-align:center;font-size:min(5.5vw,110px);font-weight:600;letter-spacing:-.055em;color:var(--ink);margin:0 0 clamp(56px,8vw,150px);max-width:none}
 
-.pc-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;mix-blend-mode:normal;scroll-behavior:auto}.pc-scroll::-webkit-scrollbar{display:none}
+.pc-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:none;overflow-anchor:none;mix-blend-mode:normal;scroll-behavior:auto}.pc-scroll::-webkit-scrollbar{display:none}
 #committee .committee-grid{display:flex;width:max-content;gap:var(--gap);padding-right:var(--gap)}
 #committee article{width:clamp(138px,9vw,210px);flex:none}
 #committee img{width:100%;height:auto;aspect-ratio:.66;object-fit:cover;object-position:center;filter:grayscale(1);margin:0 0 14px;transition:filter .4s}
@@ -1092,37 +1092,57 @@ modal.onclose=()=>video.pause();
 </script><script>
 (()=>{
 const rail=document.querySelector('.pc-scroll'),track=rail.firstElementChild,reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let last=0,id=0,active=false,until=0,touching=false;
-function tick(now){
- const half=track.getBoundingClientRect().width/2;
- if(!touching && !drag && now>until && !rail.matches(':focus-visible') && !(matchMedia('(hover:hover)').matches && rail.matches(':hover')) && now-last>35){
- rail.scrollLeft=rail.scrollLeft>=half?rail.scrollLeft-half:rail.scrollLeft+1;last=now;
+const cards=Array.from(track.children),hover=matchMedia('(hover:hover)');
+const middle=3;
+for(let n=0;n<middle*2;n++){
+ const group=document.createDocumentFragment();
+ for(const card of cards){
+  const copy=card.cloneNode(true);
+  copy.setAttribute('aria-hidden','true');
+  group.append(copy);
  }
- id=requestAnimationFrame(tick)
+ if(n<middle)track.prepend(group);else track.append(group);
+}
+let width=0,last=0,id=0,active=false,until=0,touching=false,drag=null,glide=0,settle=0;
+function place(x){
+ if(width)rail.scrollLeft=x-Math.round(x/width-middle)*width;
+}
+function measure(){
+ const next=track.children[cards.length].getBoundingClientRect().left-track.children[0].getBoundingClientRect().left;
+ if(!next||next===width)return;
+ const phase=width?rail.scrollLeft/width:middle;
+ width=next;
+ place(phase*width);
+}
+measure();
+new ResizeObserver(measure).observe(track);
+function tick(now){
+ if(!touching&&!drag&&now>until&&!rail.matches(':focus-visible')&&!(hover.matches&&rail.matches(':hover'))&&now-last>35){
+  place(rail.scrollLeft+1);last=now;
+ }
+ id=requestAnimationFrame(tick);
 }
 function update(){
  cancelAnimationFrame(id);
- if(active&&!reduce.matches)id=requestAnimationFrame(tick)
+ if(active&&!reduce.matches)id=requestAnimationFrame(tick);
 }
-for(const card of Array.from(track.children)){const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');track.append(copy)}
-// Wrap drag and inertia at the duplicate set of cards.
-const cycle=()=>track.getBoundingClientRect().width/2;
-function place(x){
- const width=cycle(), limit=rail.scrollWidth-rail.clientWidth;
- if(!width)return;
- if(limit>=width)x=((x%width)+width)%width;
- rail.scrollLeft=x;
-}
-let drag=null, glide=0;
 function stop(){cancelAnimationFrame(glide);until=performance.now()+4500}
+// Keep native Safari momentum. Move to the equivalent middle copy once motion settles.
+function center(){
+ if(!touching&&!drag&&width&&Math.abs(rail.scrollLeft-middle*width)>width*.52)place(rail.scrollLeft);
+}
+function settleLater(){clearTimeout(settle);settle=setTimeout(center,180)}
 rail.addEventListener('wheel',stop,{passive:true});
 rail.addEventListener('touchstart',()=>{touching=true;stop()},{passive:true});
 for(const event of ['touchend','touchcancel'])rail.addEventListener(event,e=>{
- touching=e.touches.length>0;stop();
+ touching=e.touches.length>0;stop();settleLater();
 },{passive:true});
 rail.addEventListener('scroll',()=>{
- if(touching||performance.now()<until)until=performance.now()+4500;
+ const x=rail.scrollLeft;
+ if(width&&(x<width||x+rail.clientWidth>6*width))place(x);
+ if(touching||performance.now()<until){until=performance.now()+4500;settleLater()}
 },{passive:true});
+rail.addEventListener('scrollend',center);
 rail.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;
  stop();
@@ -1155,7 +1175,7 @@ function end(e){
  glide=requestAnimationFrame(coast)
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(event,end);
-if(navigator.maxTouchPoints && rail.scrollWidth-rail.clientWidth>=cycle())rail.scrollLeft=cycle();
+
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;update()}).observe(rail);
 reduce.addEventListener('change',update);
 })();
