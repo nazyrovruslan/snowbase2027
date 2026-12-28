@@ -884,6 +884,11 @@ header .brand svg{display:block;width:clamp(150px,17vw,202px);height:auto}
 .channel-strip:focus-visible{outline:2px solid white;outline-offset:-4px}
 .channel-strip:focus-visible .channel-run{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.channel-run{display:none}.channel-strip:after{content:"Канал SOUTH HUB в Telegram";display:block;padding:24px 0;text-align:center}}
+</style><style>
+#route-plan{width:calc(100% + 2 * var(--gutter));margin:clamp(34px,4vw,82px) calc(-1 * var(--gutter)) 0;aspect-ratio:1600/456;overflow:hidden;pointer-events:none;border-block:1px solid #ddd;box-sizing:content-box}
+#route-plan+.idea-end{border:0;margin-top:0;padding-top:clamp(26px,3vw,58px)}
+@media(max-width:1049px){#route-plan{aspect-ratio:1600/570}}
+@media(max-width:619px){#route-plan{aspect-ratio:720/640}}
 </style></head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas><div class="cursor" aria-hidden="true"></div>
@@ -962,6 +967,7 @@ header .brand svg{display:block;width:clamp(150px,17vw,202px);height:auto}
 <path class="idea-line iso-path" stroke="url(#idea-cooling)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
 <g class="idea-pin" stroke="var(--hot)"><circle r="21" stroke-opacity=".8" stroke-width="2"/><circle r="7" stroke="white" stroke-width="2.4" fill="var(--hot)"/></g></g></svg>
 <div class="idea-row"><h2 data-thermal>Готового<br>маршрута нет</h2><p>Быстрее — рискованнее. Осторожнее — можно отстать. Что автоматизировать? Какие роли останутся у людей?</p></div>
+<figure id="route-plan" role="img" aria-label="Условная карта рельефа сверху. Маршрут соединяет четыре точки от P01 до P04. Стрелки показывают направление подъёма."></figure>
 <div class="idea-end"><p>В Архызе сравним реальные кейсы и определим маршрут AI-трансформации.</p><p>Люди определяют цели и отвечают за решения.</p></div>
 </section>
 <section class="program" id="program"><div class="program-story"><div class="story-stage" aria-hidden="true"><div class="story-stage-inner"><svg class="story-landscape" viewBox="0 0 1000 535" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="story-fade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="story-mask-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".79" stop-color="#fff"/><stop offset=".98" stop-color="#000"/></linearGradient><mask id="story-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="535"><rect width="1000" height="535" fill="url(#story-mask-gradient)"/></mask><linearGradient id="story-route-gradient" gradientUnits="userSpaceOnUse" x1="80" y1="267" x2="700" y2="62"><stop offset="0" stop-color="#031273"/><stop offset="0.35" stop-color="#0504aa"/><stop offset="0.55" stop-color="#4f6bff"/><stop offset="0.69" stop-color="#d7f2fa"/><stop offset="0.83" stop-color="#f59e0b"/><stop offset="1" stop-color="#ff4800"/></linearGradient></defs>
@@ -1579,4 +1585,87 @@ document.querySelectorAll('#committee .portrait').forEach(box=>{
  function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);reduce.addEventListener('change',refresh);draw()
 })();
-</script></body></html>
+</script><script>(()=>{
+ const host=document.getElementById('route-plan');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const {sin,cos,exp,round,hypot,atan2,min,max}=Math;
+ let lastWidth=0,frame=0,route,pin,gradient,labels,points,len,W,H;
+ function build(){
+  const width=host.clientWidth;
+  if(!width||width===lastWidth)return;
+  lastWidth=width;
+  W=width<620?720:1600; H=W===720?640:width<1050?570:456;
+  const scale=W/width, unit=max(.95,min(2.2,scale));
+  const specs=[[.174,.61,109,.134,.37],[.39,.32,87,.118,.32],[.642,.62,151,.15,.41],[.869,.36,107,.13,.34]];
+  points=specs.map(([x,y])=>[round(x*W),round(y*H)]);
+  function z(x,y){
+   let u=x+17*sin(y/51+x/95)+9*cos(y/29-x/60)+3*sin(y/11+x/19),v=y+21*sin(x/96-y/125)+6*sin(x/24+y/40)+3*cos(x/13-y/16);
+   let h=11*sin(u/105+v/87)+8*cos(v/71-u/66);
+   for(const [a,b,p,w,t] of specs){
+    const dx=(u-W*a)/(W*w),dy=(v-H*b)/(H*t);
+    h+=p*exp(-((dx+.38*dy)**2+dy*dy));
+   }
+   return h+44*cos(u/107+v/161)*cos(v/130)-.035*v;
+  }
+  const step=4, rows=Math.ceil(H/step),cols=W/step;
+  const field=Array.from({length:rows+1},(_,j)=>Array.from({length:cols+1},(_,i)=>z(i*step,j*step)));
+  let fine='',index='',grid='',arrows='',marks='';
+  const gap=W===720?10:7;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const a=field[j][i],b=field[j][i+1],c=field[j+1][i+1],d=field[j+1][i];
+   const lo=min(a,b,c,d),hi=max(a,b,c,d);
+   for(let k=Math.floor(lo/gap)+1;k*gap<=hi;k++){
+    const v=k*gap,xy=(x,y)=>(step*(x+i)).toFixed(1)+' '+(step*(y+j)).toFixed(1),pts=[];
+    if((a<v)!=(b<v))pts.push(xy((v-a)/(b-a),0));
+    if((b<v)!=(c<v))pts.push(xy(1,(v-b)/(c-b)));
+    if((c<v)!=(d<v))pts.push(xy((v-d)/(c-d),1));
+    if((d<v)!=(a<v))pts.push(xy(0,(v-a)/(d-a)));
+    for(let n=0;n<pts.length;n+=2){
+     const seg='M'+pts[n]+'L'+pts[n+1];
+     if(k%5===0)fine+=seg;else index+=seg;
+    }
+   }
+  }
+  for(let x=40;x<W;x+=80)for(let y=40;y<H;y+=80){
+   grid+='M'+(x-4)+' '+y+'h8m-4 -4v8';
+   const dx=z(x+2,y)-z(x-2,y),dy=z(x,y+2)-z(x,y-2);
+   if(hypot(dx,dy)<2.6||points.some(([u,v])=>hypot(u-x,v-y)<80*unit))continue;
+   arrows+='<path transform="translate('+x+' '+y+') rotate('+round(atan2(dy,dx)*180/Math.PI)+') scale('+unit+')" d="M-8 0H8M3 -4L8 0 3 4"/>';
+  }
+  const curve=[[0,H*.8],...points,[W,H*.52]];
+  let d='M'+curve[0];
+  for(let i=1;i<curve.length;i++){
+   const [x,y]=curve[i-1],[u,v]=curve[i],r=(u-x)*.44;
+   d+='C'+(x+r)+' '+y+' '+(u-r)+' '+v+' '+u+' '+v;
+  }
+  points.forEach(([x,y],i)=>{
+   const size=min(unit,W===720?1.8:2);
+   marks+='<g class="plan-lock" transform="translate('+x+' '+y+') scale('+size+')"><path d="M-24 -9V-21H-12M12 -21H24V-9M24 9V21H12M-12 21H-24V9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle r="5" fill="white" stroke="currentColor" stroke-width="2"/><rect x="-24" y="-48" width="48" height="23" fill="currentColor"/><text y="-31" fill="white" text-anchor="middle" font-family="monospace" font-size="16">P0'+(i+1)+'</text></g>';
+  });
+  const stroke=12*unit;
+  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true" style="display:block;width:100%;height:auto"><defs><linearGradient id="plan-temp" gradientUnits="userSpaceOnUse"><stop stop-color="#031273"/><stop offset=".45" stop-color="#4f6bff"/><stop offset=".67" stop-color="#d7f2fa"/><stop offset=".85" stop-color="#f59e0b"/><stop offset="1" stop-color="#ff4800"/></linearGradient></defs>'+
+   '<g fill="none" stroke-linecap="round"><path stroke="#b1b5b8" stroke-width="'+.83*unit+'" d="'+index+'"/><path stroke="#6b7074" stroke-width="'+unit+'" d="'+fine+'"/><path stroke="#888" d="'+grid+'"/><g stroke="#191919" stroke-width="1.45">'+arrows+'</g><path stroke="white" stroke-width="'+(stroke+5)+'" d="'+d+'"/><path stroke="#444" stroke-width="2" stroke-dasharray="4 8" d="'+d+'"/><path class="plan-track" stroke="url(#plan-temp)" stroke-width="'+stroke+'" d="'+d+'"/></g>'+marks+
+   '<g class="plan-pin"><circle r="'+stroke*1.35+'" stroke="#ff4800" fill="none"/><circle r="'+stroke*.65+'" fill="#ff4800" stroke="white" stroke-width="2"/></g></svg>';
+  route=host.querySelector('.plan-track');pin=host.querySelector('.plan-pin');gradient=host.querySelector('#plan-temp');labels=host.querySelectorAll('.plan-lock');
+  len=route.getTotalLength();route.style.strokeDasharray=len+' '+len;
+  draw();
+ }
+ function draw(){
+  frame=0;if(!route)return;
+  const r=host.getBoundingClientRect();
+  const t=reduce.matches?1:max(0,min(1,(innerHeight-r.top)/(.72*innerHeight+.35*r.height)));
+  const l=len*(.05+.9*t),p=route.getPointAtLength(l);
+  route.style.strokeDashoffset=len-l;
+  gradient.setAttribute('x1',p.x-W*.36);gradient.setAttribute('x2',p.x);
+  pin.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  labels.forEach((g,i)=>g.style.color=points[i][0]<=p.x?'#031273':'#232323');
+ }
+ function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
+ const observer=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){build();refresh();addEventListener('scroll',refresh,{passive:true})}
+  else removeEventListener('scroll',refresh)
+ },{rootMargin:'500px'});
+ observer.observe(host);
+ addEventListener('resize',()=>{if(lastWidth){build();refresh()}});
+ reduce.addEventListener('change',refresh);
+})();</script></body></html>
