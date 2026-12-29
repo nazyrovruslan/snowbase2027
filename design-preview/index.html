@@ -20,7 +20,12 @@ section{padding:clamp(100px,13vw,230px) clamp(28px,7.5vw,150px);position:relativ
 .hero{padding-top:clamp(85px,9vw,180px);min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(62px,9vw,165px);padding-bottom:90px}
 .kicker{font-size:clamp(14px,1.3vw,23px);color:var(--sub);letter-spacing:.025em;margin:0}
 h1,h2,p{margin:0;font-weight:400}h1{font-size:clamp(56px,8.5vw,164px);line-height:1.04;letter-spacing:-.045em;max-width:100%;margin-bottom:0}h2{font-size:clamp(49px,6.4vw,112px);line-height:1.04;letter-spacing:-.045em}
-.thermal-letter{transition:color .12s linear;white-space:pre}.thermal-word{display:inline-block;white-space:nowrap} .thermal-line{display:block}
+.thermal-letter{white-space:pre}
+.thermal-word.is-hot{
+ background-image:radial-gradient(circle at var(--cx) var(--cy),#ff4800 var(--radius),currentColor calc(var(--radius) + .5px));
+ -webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;
+}.thermal-word{display:inline-block;white-space:nowrap} .thermal-line{display:block}
 .hero-meta,.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,14vw,255px);align-items:start}
 .hero-meta p{font-size:clamp(19px,2.1vw,35px);line-height:1.35}.hero-meta p:first-child{color:var(--sub)}
 .hero-foot{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding-top:20px;gap:22px;font-size:16px;color:var(--sub)}
@@ -1064,8 +1069,8 @@ header .brand svg{display:block;width:clamp(150px,17vw,202px);height:auto}
 </footer></div>
 <script>
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;if(reduce||coarse)return;
-const canvas=document.querySelector('#trail'),ctx=canvas.getContext('2d'),cursor=document.querySelector('.cursor'),letters=[],points=[];let dpr=1,w=0,h=0,x=-1000,y=-1000,last=0,inside=false;
-document.querySelectorAll('[data-thermal]').forEach(el=>{const aria=el.innerText;el.setAttribute('aria-label',aria);const lines=aria.split('\n');el.replaceChildren();for(const line of lines){let l=document.createElement('span');l.className='thermal-line';l.setAttribute('aria-hidden','true');for(const [index,word] of line.trim().split(/\s+/).entries()){if(index)l.append(document.createTextNode(' '));const wd=document.createElement('span');wd.className='thermal-word';for(const ch of Array.from(word)){const s=document.createElement('span');s.className='thermal-letter';s.textContent=ch;wd.append(s);letters.push({el:s,heat:0});}l.append(wd);}el.append(l);}});
+const canvas=document.querySelector('#trail'),ctx=canvas.getContext('2d'),cursor=document.querySelector('.cursor'),litWords=new Set(),points=[];let dpr=1,w=0,h=0,x=-1000,y=-1000,last=0,inside=false;
+document.querySelectorAll('[data-thermal]').forEach(el=>{const aria=el.innerText;el.setAttribute('aria-label',aria);const lines=aria.split('\n');el.replaceChildren();for(const line of lines){let l=document.createElement('span');l.className='thermal-line';l.setAttribute('aria-hidden','true');for(const [index,word] of line.trim().split(/\s+/).entries()){if(index)l.append(document.createTextNode(' '));const wd=document.createElement('span');wd.className='thermal-word';for(const ch of Array.from(word)){const s=document.createElement('span');s.className='thermal-letter';s.textContent=ch;wd.append(s);}l.append(wd);}el.append(l);}});
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;inside=true;x=e.clientX;y=e.clientY;cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.style.opacity='1';const now=performance.now();const previous=points[points.length-1];if(!previous||Math.hypot(previous.x-x,previous.y-y)>3||now-last>45){points.push({x,y,t:now});last=now;}},{passive:true});
 document.addEventListener('pointerleave',()=>{inside=false;cursor.style.opacity='0';x=y=-1000});addEventListener('scroll',()=>{points.length=0},{passive:true});
@@ -1086,7 +1091,28 @@ for(const line of thermalLines){
  }
  if(x>=left-26&&x<=right+26){over=true;break}
 }
-for(const letter of letters){let r=letter.el.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;let dist=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(inside&&dist<72){letter.heat=now;}let age=letter.heat?now-letter.heat:Infinity;let next=age<230?'#888':age<520?'#777':age<950?'#666':age<1500?'#555':'';if(letter.color!==next){letter.el.style.color=next;letter.color=next;}}cursor.classList.toggle('ring',over);requestAnimationFrame(draw)}requestAnimationFrame(draw);
+cursor.classList.toggle('ring',over);
+const active=new Set();
+if(inside){
+ const radius=6-parseFloat(getComputedStyle(cursor,'::before').left);
+ for(const line of thermalLines){
+  const box=line.getBoundingClientRect();
+  if(y<box.top-radius||y>box.bottom+radius)continue;
+  for(const word of line.children){
+   const b=word.getBoundingClientRect();
+   if(x<b.left-radius||x>b.right+radius||y<b.top-radius||y>b.bottom+radius)continue;
+   active.add(word);
+   word.style.setProperty('--cx',(x-b.left)+'px');
+   word.style.setProperty('--cy',(y-b.top)+'px');
+   word.style.setProperty('--radius',radius+'px');
+   word.classList.add('is-hot');
+  }
+ }
+}
+for(const word of litWords)if(!active.has(word))word.classList.remove('is-hot');
+litWords.clear();
+for(const word of active)litWords.add(word);
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
 
 })();
 </script>
